@@ -691,7 +691,7 @@
       "result": "clean",
       "checks": "installed with Skiff's web installer over stock (FM-1 reports FM-1_720); played and checked by hand on the device by the user (Sound check not run); reverted with Octo-Vave's Install on Stock V15 (FM-1 reports FM-1_015)",
       "notes": "The file matches GitHub's release digest. The installer's MIDI permission prompt can sit unseen in a background window: the install waits at 0% until it is allowed.",
-      "supersededBy": "v2.7"
+      "supersededBy": "v2.7.1"
     },
     {
       "id": "skiff",
@@ -707,7 +707,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_722); notes on ch 1-3 sounded at the right pitch on the FM-1's USB audio, ch 10 quieter; sends MIDI clock; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Felucca', USB audio 'Line (Felucca)'. Plain skiff-2.2.fwsc (not the smk37/mke/elite builds, which are for other M-VAVE devices). Screen, knobs and keys not checked.",
-      "supersededBy": "v2.7"
+      "supersededBy": "v2.7.1"
     },
     {
       "id": "skiff",
@@ -725,7 +725,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v2.7"
+      "supersededBy": "v2.7.1"
     },
     {
       "id": "sloop",
