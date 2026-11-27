@@ -225,7 +225,7 @@
       "result": "clean",
       "checks": "sounds, keys and knobs work; generic sound check 1-4 heard (notes, channels, velocity, sustain); stock steps 1-4 also heard (notes, program change, reverb, distortion); keys sent as MIDI notes on ch 1; stock sound check passed after revert",
       "notes": "Under Felucca the FM-1 shows up as MIDI port 'Felucca' (USB 1209:0001, shared with AMB-1) and ignores MIDI identity requests. Return to official V15 asks for the unmodified FM-1.fwsc and saves a full backup first; worked first time. Arpeggiator not figured out during the test.",
-      "supersededBy": "v1.8.3"
+      "supersededBy": "v1.8.4"
     },
     {
       "id": "felucca",
@@ -241,7 +241,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_917); notes on ch 1-3 sounded at the right pitch on the FM-1's USB audio, ch 10 quieter; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Felucca', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v1.8.3"
+      "supersededBy": "v1.8.4"
     },
     {
       "id": "felucca",
@@ -259,7 +259,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v1.8.3"
+      "supersededBy": "v1.8.4"
     },
     {
       "id": "fm1open",
@@ -563,7 +563,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_9533); notes on ch 1-3 and 10 sounded on the FM-1's USB audio, pitch about 30-45 cents flat (analog-style tuning?); reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Felucca', USB audio 'Line (Felucca)'. Plain obervave-3.3.2.fwsc (not the smk37/mke/elite builds). Screen, knobs and keys not checked.",
-      "supersededBy": "v3.5.4"
+      "supersededBy": "v3.5.5"
     },
     {
       "id": "obervave",
@@ -581,7 +581,7 @@
       "notes": "The ARP seems to get stuck sometimes on this new version.",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v3.5.4"
+      "supersededBy": "v3.5.5"
     },
     {
       "id": "official",
@@ -661,7 +661,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_82012400); notes on ch 1-3 and 10 sounded at the right pitch on the FM-1's USB audio; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Ravel FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v1.46.0"
+      "supersededBy": "v1.47.1"
     },
     {
       "id": "shine-on",
@@ -677,7 +677,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_9630); notes on ch 1-3 and 10 sounded at the right pitch on the FM-1's USB audio; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Felucca', USB audio 'Line (Felucca)'. Plain shineon-3.0.1.fwsc (not the smk37/mke/elite builds). Screen, knobs and keys not checked.",
-      "supersededBy": "v3.5"
+      "supersededBy": "v3.5.2"
     },
     {
       "id": "skiff",
