@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated": "2026-11-07",
+  "updated": "2026-11-28",
   "ranking": "Live ranking of free, open-source FM-1 firmware, rebuilt on every update check from the cicloid/awesome-fm-1 list (Custom firmware → Open source) and a GitHub repository search, scored ln(1+stars) + ln(1+total .fwsc downloads). Top 10 get cards, #11–#30 the list. Only projects with a GitHub release carrying a .fwsc image count. Free closed-source firmware (FM-1+VA, April OS) has no stars or download counts to compare, so it gets its own curated, unranked section. Paid firmware (Groove OS) is left out. Projects without a curated entry get a card from their GitHub metadata, marked \"not curated yet\". Offline fallback: firmware/directory.json.",
   "discovery": {
     "searches": [
@@ -1225,6 +1225,48 @@
         "install_method": [
           "python",
           "m-upgrade"
+        ]
+      }
+    },
+    {
+      "id": "fm1-dock",
+      "name": "fm1-dock",
+      "author": "joakimeriksson",
+      "kind": "community",
+      "tagline": "One firmware, many synths: swap modules without reinstalling",
+      "tags": [
+        "30 synth modules",
+        "8 effects",
+        "Try in emulator"
+      ],
+      "art": {
+        "hue": 265,
+        "image": "img/fw/fm1-dock.png",
+        "credit": "https://github.com/joakimeriksson/fm1-dock/blob/HEAD/docs/media/screen_picker.png"
+      },
+      "links": {
+        "install": "https://joakimeriksson.github.io/fm1-dock/#install",
+        "docs": "https://joakimeriksson.github.io/fm1-dock/guide.html",
+        "repo": "https://github.com/joakimeriksson/fm1-dock"
+      },
+      "summary": "A dock for synths by Joakim Eriksson, based on Dinghy: install it once, then add synth modules (30 in its catalog, from CS-1 and Scintilla to PROPHET and FM6) and effects into flash slots from its page, and pick one by holding HOME. Each can be tried in the page's emulator first. Ready-made Analog, Digital and Empty packs come with each release. GPL-3.0.",
+      "install": "Web installer on the project site (Chrome/Edge, USB), or the Python installer from the repo (tools/fm1_install.py).",
+      "source": {
+        "type": "github",
+        "repo": "joakimeriksson/fm1-dock",
+        "assetPatterns": [
+          "\\.fwsc$"
+        ]
+      },
+      "traits": {
+        "source": "open",
+        "revert": true,
+        "revertNote": "Back to stock with the FM-1 Firmware Hub's updater, which fm1-dock answers; Octo-Vave's Stock V16 Install works too (tested 2026-11-28).",
+        "requires_stock_version": null,
+        "requires_stock_note": "No stock version required: the project's docs don't ask for one before installing.",
+        "install_method": [
+          "web",
+          "python"
         ]
       }
     }
