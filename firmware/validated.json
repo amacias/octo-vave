@@ -134,6 +134,23 @@
       "supersededBy": "v0.46"
     },
     {
+      "id": "choralroot",
+      "version": "v0.46",
+      "file": "choralroot-0.46.fwsc",
+      "sha256": "8f1501b681a26c3985bf9188239023065c80807b731a22c27c22f9549c51f288",
+      "date": "2026-11-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "clipper",
       "version": "v1.3.1",
       "file": "clipper-1.3.1.fwsc",
@@ -260,6 +277,23 @@
       "method": "manual",
       "stock": "V16",
       "supersededBy": "v1.8.4"
+    },
+    {
+      "id": "felucca",
+      "version": "v1.8.4",
+      "file": "felucca-1.8.4.fwsc",
+      "sha256": "fdc33af18a8af69a5c4a490afe94e116a5b486608ebb0a17ecb6e539ee3c4ebe",
+      "date": "2026-11-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
     },
     {
       "id": "fm1open",
@@ -502,6 +536,23 @@
       "supersededBy": "v0.20"
     },
     {
+      "id": "loom-8",
+      "version": "v0.20",
+      "file": "loom-0.20.fwsc",
+      "sha256": "9346904e6116036b425b5393c85fa2d70d1ec99706af7e246b1fea0574cf3497",
+      "date": "2026-11-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "melodee",
       "version": "v1.5.1",
       "file": "melodee-1.5.1.fwsc",
@@ -582,6 +633,23 @@
       "method": "manual",
       "stock": "V16",
       "supersededBy": "v3.5.5"
+    },
+    {
+      "id": "obervave",
+      "version": "v3.5.5",
+      "file": "obervave-3.5.5.fwsc",
+      "sha256": "cd9c02f534bd1dbf7799f309f3744de21ab2f7c27a3ad93a290cefc464991f88",
+      "date": "2026-11-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
     },
     {
       "id": "official",
@@ -730,6 +798,23 @@
       "supersededBy": "v2.7.2"
     },
     {
+      "id": "skiff",
+      "version": "v2.7.2",
+      "file": "skiff-2.7.2.fwsc",
+      "sha256": "0702ba6708667e84fd7d28ce474c5315d18beb272490728f0d78f971241c6c6e",
+      "date": "2026-11-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "sloop",
       "version": "v2.7.1",
       "file": "sloop-2.7.1.fwsc",
@@ -842,6 +927,23 @@
       "method": "manual",
       "stock": "V16",
       "supersededBy": "v1.3"
+    },
+    {
+      "id": "x0x",
+      "version": "v1.3",
+      "file": "x0x-1.3.fwsc",
+      "sha256": "6275d8989432eb12f966a9fe80282746c631455c4ee95407d1816e198e9b3fc1",
+      "date": "2026-11-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
     }
   ]
 }
