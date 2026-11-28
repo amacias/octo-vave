@@ -20,7 +20,7 @@ body:
     attributes:
       label: Firmware
       description: The catalog id (sent from Octo-Vave? leave it at None). Not listed? Pick "other" and name it in Notes.
-      options: [official, fm1open, felucca, sloop, x0x, melodee, choralroot, fomni, ghoulbox, amb1, jangada, skiff, hortator, fm1va, aprilos, obervave, loom-8, clipper, orbit, polly, dub-1, coralflower, ctl-1, gr-mm, fmini-1, duell, frodhes, ravel, shine-on, other]
+      options: [official, fm1open, felucca, sloop, x0x, melodee, choralroot, fomni, ghoulbox, amb1, jangada, skiff, hortator, fm1va, aprilos, obervave, loom-8, clipper, orbit, polly, dub-1, coralflower, ctl-1, gr-mm, fmini-1, duell, frodhes, ravel, shine-on, fm1-dock, other]
   - type: input
     id: version
     attributes:

@@ -296,6 +296,23 @@
       "stock": "V16"
     },
     {
+      "id": "fm1-dock",
+      "version": "v1.0.1",
+      "file": "fm1-dock-1.0.1-analog.fwsc",
+      "sha256": "9281060c35305b0498f9044a7fd4cda5e340c2eab1d511411b43864c503a9397",
+      "date": "2026-11-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "Boots/reverts.  Moves between images quite easily.",
+      "notes": "This works amazingly well.  Having multiple firmwares in one image and quickly move between them.  Amazing job.",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "fm1open",
       "version": "V13",
       "file": "FM1-Open-V13-Workbench.html",
