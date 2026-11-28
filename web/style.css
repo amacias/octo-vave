@@ -182,21 +182,16 @@ textarea { width: 100%; resize: vertical; }
 .badge.bad { color: var(--bad); border-color: var(--bad); }
 .badge.accent { color: var(--accent); border-color: var(--accent); }
 
-/* firmware */
-.safety { border-left: 4px solid var(--warn); }
-.fw-top { display: grid; grid-template-columns: repeat(auto-fit, minmax(380px, 1fr)); gap: 14px; }
-.fw-top > .card { margin-bottom: 0; }
-.fw-safe { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; align-content: center; }
-.safe-item { display: flex; gap: 10px; align-items: center; font-size: 13px; }
-.safe-ic { width: 30px; height: 30px; flex: none; border-radius: 8px; display: grid; place-items: center; background: color-mix(in srgb, var(--warn) 18%, transparent); color: var(--warn); }
-.safe-ic .ic { width: 17px; height: 17px; }
-
+/* firmware: the device log under the cards */
+.fw-devlog { margin-top: 22px; }
+.fw-devlog summary { cursor: pointer; list-style-position: inside; }
+.fw-devlog summary h3 { display: inline; }
+.fw-devlog[open] summary { margin-bottom: 10px; }
 
 a.btn { display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); text-decoration: none; }
 a.btn:hover { border-color: var(--muted); }
 a.btn.icon-only { padding: 6px 8px; }
 .ic { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
-@media (max-width: 640px) { .fw-safe { grid-template-columns: 1fr; } .fw-top { grid-template-columns: 1fr; } }
 
 /* sound check */
 .check-list { display: grid; gap: 6px; }

@@ -41,26 +41,17 @@
         <h1>Firmware</h1>
         <div class="row"><span id="fwChecked" class="muted"></span><button id="fwRefresh" class="primary">Check for updates</button><button id="fwReveal">Open library folder</button></div>
       </div>
-      <p class="intro">Free firmware for the FM-1: stock, FM-1 Open and the top community projects, with downloads checked and kept in a local library. An orange octopus <span data-octo></span> is our stamp of validation: that version was installed, played and reverted to stock on a real FM-1.</p>
-      <div class="fw-top">
-        <div class="card safety fw-safe">
-          <div class="safe-item"><span class="safe-ic"><svg viewBox="0 0 24 24" class="ic"><path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/></svg></span><span>Keep USB + power connected while flashing</span></div>
-          <div class="safe-item"><span class="safe-ic"><svg viewBox="0 0 24 24" class="ic"><path d="M12 4l8 9H4zM4 18h16"/></svg></span><span>Release the MIDI port before M-UPGRADE</span></div>
-          <div class="safe-item"><span class="safe-ic"><svg viewBox="0 0 24 24" class="ic"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M5.6 5.6l3.6 3.6M18.4 5.6l-3.6 3.6M5.6 18.4l3.6-3.6M18.4 18.4l-3.6-3.6"/></svg></span><span>Hold <b>OCT−</b> at power-on for USB rescue</span></div>
-          <div class="safe-item"><span class="safe-ic"><svg viewBox="0 0 24 24" class="ic"><path d="M9 14L4 9l5-5M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span><span>Stock V15 + M-UPGRADE = way back</span></div>
-        </div>
-        <div class="card">
-          <h3>On the device</h3>
-          <div class="row wrap">
-            <select id="fwInstalledSel"></select>
-            <input id="fwInstalledVer" placeholder="version, e.g. V15">
-            <input id="fwInstalledNote" class="grow" placeholder="note (optional)">
-            <button id="fwMarkInstalled">Log</button>
-          </div>
-          <details><summary class="muted">History</summary><table class="table" id="fwHistory"><tbody></tbody></table></details>
-        </div>
-      </div>
       <div id="fwCards"></div>
+      <details class="card fw-devlog">
+        <summary><h3>On the device</h3></summary>
+        <div class="row wrap">
+          <select id="fwInstalledSel"></select>
+          <input id="fwInstalledVer" placeholder="version, e.g. V16">
+          <input id="fwInstalledNote" class="grow" placeholder="note (optional)">
+          <button id="fwMarkInstalled">Log</button>
+        </div>
+        <table class="table" id="fwHistory"><tbody></tbody></table>
+      </details>
     </section>
 
     <!-- FM-1 HOME: perform + FX, favorites, notes, keyboard, voice editor, about ---------- -->
@@ -69,7 +60,6 @@
         <h1>FM-1 Home</h1>
         <button id="customizeBtn" class="ghost" aria-expanded="false" aria-controls="customizePanel">Customize</button>
       </div>
-      <p class="intro">Play and shape the FM-1 from the browser: perform controls and FX, a keyboard, favorite patches and the voice editor. Customize picks what shows.</p>
       <div id="customizePanel" class="card hidden">
         <h3>Show on FM-1 Home</h3>
         <div id="widgetToggles" class="toggles"></div>
@@ -176,8 +166,7 @@
 
     <!-- PLAY & MIDI -------------------------------------------------- -->
     <section id="tab-play" class="tab">
-      <h1>Play &amp; MIDI <small class="muted">plain MIDI I/O, any firmware</small></h1>
-      <p class="intro">Plain MIDI tools for the FM-1 under any firmware: pick its port and channels, play, send messages and watch what comes back. Other MIDI devices are never listed or used.</p>
+      <h1>Play &amp; MIDI</h1>
       <div class="grid two">
         <div class="card">
           <h3>Ports &amp; channel</h3>
@@ -256,7 +245,6 @@
         <h1>Sound check</h1>
         <div class="row"><span id="checkSummary" class="muted"></span><button id="checkReset" class="ghost">Clear answers</button></div>
       </div>
-      <p class="intro">Check by ear that the firmware on the FM-1 answers MIDI: each step plays a short test and you mark what you heard. Results are kept per firmware.</p>
       <div class="card safety">
         Turn the FM-1's volume up and listen. Each step plays a <b>BEFORE</b> and an <b>AFTER</b>, and the caption shows
         which is playing; answer whether you heard the difference. <b>Run all tests</b> goes through every step and waits
@@ -276,7 +264,6 @@
           <label class="file-btn">Import JSON<input id="libImport" type="file" accept=".json" hidden></label>
         </div>
       </div>
-      <p class="intro">Save and recall patches, each made for one firmware. They are plain files on this computer, easy to back up.</p>
       <div class="lib-toolbar">
         <input id="libSearch" type="search" placeholder="Search…" aria-label="Search patches">
         <label>Firmware <select id="libFw"></select></label>

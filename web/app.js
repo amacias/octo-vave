@@ -1,7 +1,8 @@
 import * as DX from "./dx7.js";
 import { mountFm1Keys, fm1LowNote } from "./fm1keys.js";
 import { h, fmtBytes, normVer, fwDirectory, fwSections, octo, outcome,
-  verKey, shortVer, relTime, icon, installableState, validatedSection, newerFirst, isBaseline, nameVer, oneWayFor, isOneWay, stockOf, onBaseline, failsOnBaseline } from "./fwcards.js";
+  verKey, shortVer, relTime, icon, installableState, validatedSection, newerFirst, isBaseline, nameVer, oneWayFor, isOneWay, stockOf, onBaseline, failsOnBaseline,
+  webOnly, webInstall } from "./fwcards.js";
 import { installAction, openInstall, BASELINE, fm1PortRank } from "./fm1flash.js";
 
 // ================================================================ helpers
@@ -1495,13 +1496,7 @@ function validatedFile(fw, v) {
  * itself when it isn't in the library.
  */
 function appValidatedSection(fw) {
-  const offered = new Set();
-  return validatedSection(fw, (v) => {
-    const f = fw.catalog.find((c) => c.id === v.id);
-    const val = f && !offered.has(f.id) && validateButton(f);
-    if (val) offered.add(f.id);
-    return [v.local && submitLink(fw, v), f && !failsOnBaseline(fw, v) && installAction(v, installOpts(f, v)), val];
-  }, { empty: "Nothing validated yet. Validation is hands-on: flash, run, revert to stock (see VALIDATION.md), or Validate on a card." });
+  return validatedSection(fw, (f) => [cardInstall(f), validateButton(f)]);
 }
 
 /**
@@ -1607,15 +1602,17 @@ function baselineRecord(fw = S.fw) {
  * stock version is validated (that one installs from All Validated Firmware).
  */
 function cardInstall(f) {
+  const stable = { card: true, label: "Install Stable" };
   if (f.id === BASELINE.id) {
     const v = baselineRecord();
-    return v && installAction(v, installOpts(f, v), { card: true,
+    return v && installAction(v, installOpts(f, v), { ...stable,
       title: `Put the validated ${nameVer(f.name, v.version)} back on the FM-1: the baseline every firmware goes back to` });
   }
+  // firmware without a file to flash (FM-1 Open's Workbench page): its own installer
+  if (webOnly(S.fw, f)) return webInstall(f);
   const st = installableState(S.fw, f);
-  if (!st || failsOnBaseline(S.fw, st.v)) return null;   // never passed (or failed on V16): Validate only
-  // FM-1 Open (no .fwsc): its Workbench installs it, the card's Installer link
-  return installAction(st.v, installOpts(f, st.v), { card: true,
+  if (!st || failsOnBaseline(S.fw, st.v)) return null;   // never passed (or failed on V16): Install Latest only
+  return installAction(st.v, installOpts(f, st.v), { ...stable,
     title: `Install the validated ${nameVer(f.name, st.v.version)} on the FM-1, going back to stock ${BASELINE.version} first when needed`
       + (st.current ? "" : `\nNewer release ${shortVer(st.newer.version)} hasn't been validated yet.`) });
 }
@@ -1683,12 +1680,23 @@ function failedAt(fw, id, version) {
  * Validate <version>: the hands-on test of validateTarget (downloading the release first when
  * needed). On a version whose last test failed it stays, in red, with the failure in its tooltip.
  */
+/**
+ * Install Latest: the newest release (or downloaded file) that no passing validation covers.
+ * It opens the hands-on validation (install, play, back to stock, record), so installing an
+ * untested version always produces a result. Up to date (a passing record covers the newest
+ * release, on this computer or in the repository): none.
+ */
 function validateButton(f) {
   const tg = validateTarget(S.fw, f);
-  if (!tg) return null;
+  if (!tg || tg.redo) return null;
   const { l, rel, asset, redo } = tg;
   const version = (l || rel).version, ver = shortVer(version);
   const going = l && S.fw.trials?.[f.id]?.key === l.key;
+  // up to date: a passing record (on any stock) covers this version, and it didn't fail on the baseline
+  const same = (r) => r.id === f.id && verKey(r.version) === verKey(version);
+  const covered = (S.fw.validated || []).some((r) => same(r) && PASSING.includes(outcome(r)))
+    && !(S.fw.validated || []).some((r) => same(r) && onBaseline(r) && outcome(r) === "failed");
+  if (covered && !going) return null;
   const failed = failedAt(S.fw, f.id, version);
   const st = installableState(S.fw, f);
   const title = [
@@ -1696,11 +1704,12 @@ function validateButton(f) {
     failed && st && `Install keeps ${nameVer(f.name, st.v.version)}, the last version that passed.`,
     redo && `${nameVer(f.name, redo.version)} was recorded on this computer on ${redo.date} and isn't in the repository yet: `
       + "test it again or correct the result. Saving replaces that record.",
-    `${going ? "Carry on with" : "Start"} the hands-on test of ${l ? `the downloaded ${l.name}` : `${asset.name} (downloaded first)`}: `
+    `${nameVer(f.name, version)} hasn't been validated. `
+      + `${going ? "Carry on with" : "Start"} the hands-on test of ${l ? `the downloaded ${l.name}` : `${asset.name} (downloaded first)`}: `
       + `install it, play it, go back to stock ${BASELINE.version} and record the result.`,
   ].filter(Boolean).join("\n");
-  const b = h("button", { class: "ghost fw-validate" + (failed ? " failed" : ""), title },
-    icon("check"), `${going ? "Validating" : redo ? "Revalidate" : "Validate"} ${ver}`);
+  const b = h("button", { class: "ghost fw-validate" + (failed ? " failed" : "") + (going ? " going" : ""), title },
+    icon("flash"), "Install Latest");
   b.onclick = async () => {
     if (l) return openValidate(f, l, redo);
     const label = [...b.childNodes];
@@ -1884,8 +1893,8 @@ async function markInstalled(id, version, note = "") {
 /** Library actions for the shared firmware cards (fwcards.js); the homepage renders them without these. */
 const FW_APP = {
   download: downloadAsset,
-  install: cardInstall,
-  validate: validateButton,
+  stable: cardInstall,
+  latest: validateButton,
   fileRow: libFileRow,
   toast,
   async importFile(f, version, file) {
