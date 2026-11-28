@@ -61,6 +61,13 @@ jobs:
           elif [ "${{ github.event_name }}" = "push" ]; then msg="Homepage: firmware list after ${GITHUB_SHA::7}"
           else msg="Homepage: nightly firmware list"; fi
           git commit -m "$msg"
+          # main may have moved while this ran (a merge during the scan): put this commit on top.
+          # A conflict means both changed the same generated file; the next run regenerates it.
+          if ! git pull --rebase --quiet origin main; then
+            git rebase --abort
+            echo "::error::main changed the same files during this run; the next run publishes them"
+            exit 1
+          fi
           git push
       - name: File catalogue issues for top-10 newcomers
         # a top-10 firmware without a catalog entry gets one issue with a draft entry; a failure
