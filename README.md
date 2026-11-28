@@ -179,6 +179,11 @@ pinned SHA256 of the file that was tested.
   runs `tools/fm1_watch.py`, which checks every validated firmware for a newer stable release and
   marks superseded records with `"supersededBy": "<version>"`. The app and the homepage show those
   octopuses grey until the new release is validated. Run it yourself with `python tools/fm1_watch.py`.
+- **Newcomers get a catalogue issue.** When a firmware climbs into the top 10 without an entry in
+  `firmware/catalog.json`, the same Action files one issue (label `catalogue`) with a draft entry
+  filled in from GitHub, to finish from the project's docs (`tools/fm1_newcomers.py`). Until then its
+  card says "not curated yet" and its validations can't go into `validated.json`. Closing the issue
+  without adding it keeps it from being filed again.
 - **The homepage shows the live Firmware page.** The same nightly Action runs `tools/fm1_site.py`, which
   runs the full ranking and release scan and publishes the Firmware page's data, without anything from
   your computer, to `docs/data/firmware.json`. The app's Check for updates downloads that same file.
@@ -311,6 +316,7 @@ tools/fm1_test.py       interactive command-line MIDI tester
 tools/fm1_validate.py   record firmware validations (firmware/validated.json)
 tools/fm1_discover.py   run firmware discovery from the command line
 tools/fm1_watch.py      grey out validations superseded by new releases (nightly Action)
+tools/fm1_newcomers.py  draft a catalogue issue for top-10 firmware without a catalog entry (nightly Action)
 tools/fm1_site.py       publish the Firmware page's data and card code to the homepage (nightly Action)
 tools/build_msi.py      build and test the Windows installer (dist/, build/ not committed)
 packaging/              installer recipe (setup_msi.py) and app icon (octo.ico, from make_icon.py)
