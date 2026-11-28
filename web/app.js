@@ -1514,20 +1514,27 @@ function appValidatedSection(fw) {
  * workflow refuses the rest).
  */
 const REPORT_FORM = "https://github.com/amacias/octo-vave/issues/new";
-function submitLink(fw, v) {
-  const mvave = fw.catalog.some((c) => c.id === v.id && c.kind !== "community");
-  if (!mvave && !(fw.ranked || []).slice(0, 30).some((p) => p.id === v.id))
-    return h("span", { class: "muted", text: "not in top 30",
-      title: "Only firmware on the top 30 leaderboard can be submitted to the repository. This validation stays on this computer." });
+const SUBMIT_TIP = "Send this validation to the repository: opens GitHub's report form filled in (needs a GitHub account). "
+  + "Tick Privacy and press Create; a maintainer reviews it before it's published.";
+/** Whether firmware `id` may be submitted: M-VAVE's own, or on the top 30 leaderboard. */
+function canSubmit(fw, id) {
+  return fw.catalog.some((c) => c.id === id && c.kind !== "community") || (fw.ranked || []).slice(0, 30).some((p) => p.id === id);
+}
+/** The report form's address, filled in with validation record v. */
+function submitUrl(v) {
   const rec = { id: v.id, version: v.version, file: v.file, sha256: v.sha256, date: v.date, result: v.result, steps: v.steps, method: "manual", stock: stockOf(v) };
   const q = new URLSearchParams({
     template: "validation-report.yml", title: `Validation: ${v.id} ${v.version}`,
     version: v.version, file: v.file, sha256: v.sha256, checks: v.checks || "", notes: v.notes || "", stock: stockOf(v),
     record: JSON.stringify(rec, null, 1),
   });
-  return h("a", { class: "btn ghost", href: `${REPORT_FORM}?${q}`, target: "_blank", rel: "noopener", text: "Submit",
-    title: "Send this validation to the repository: opens GitHub's report form filled in (needs a GitHub account). "
-      + "Tick Privacy and press Create; a maintainer reviews it before it's published." });
+  return `${REPORT_FORM}?${q}`;
+}
+function submitLink(fw, v, text = "Submit") {
+  if (!canSubmit(fw, v.id))
+    return h("span", { class: "muted", text: "not in top 30",
+      title: "Only firmware on the top 30 leaderboard can be submitted to the repository. This validation stays on this computer." });
+  return h("a", { class: "btn ghost", href: submitUrl(v), target: "_blank", rel: "noopener", text, title: SUBMIT_TIP });
 }
 
 /** The release and file a validation record pinned, when the release list has them. */
@@ -1764,7 +1771,8 @@ async function openValidate(f, l, redo = null) {
     h("h3", { text: `Validate ${label}` }),
     h("p", { class: "muted", text: `A hands-on test of the downloaded ${l.name} (SHA256 ${l.sha256.slice(0, 12)}…)`
       + `${redo ? ", replacing the result recorded on this computer" : ", which no passing validation covers yet"}. `
-      + "Install it from stock, play it, go back to the same stock, then record what happened. The record stays on this computer, marked as a manual validation, until a pull request adds it to the repository." }),
+      + "Install it from stock, play it, go back to the same stock, then record what happened. Saving keeps the record on this computer, marked as a manual validation, "
+      + (canSubmit(S.fw, f.id) ? "and opens GitHub's report form filled in, to send it to the repository." : "until a pull request adds it to the repository.") }),
     (failed || isOneWay(ow, f.id, l.version)) && h("ul", { class: "fw-i-notes" },
       failed && h("li", { class: "warn", text: `Failed on ${failed.date}${failed.notes ? `: ${failed.notes}` : ""}` }),
       isOneWay(ow, f.id, l.version) && h("li", { class: "warn", text: `One-way: ${ow.note}` })),
@@ -1815,12 +1823,30 @@ async function openValidate(f, l, redo = null) {
     const body = form();
     if (!body.result) { msg.className = "fw-i-msg bad"; msg.textContent = "Pick a result: Clean, With issues or Failed."; return; }
     save.disabled = true;
+    // Saving opens the filled-in report form so the record can go to the repository. The tab is
+    // opened now, while the click still counts as the person's (a popup blocker would stop one
+    // opened after the save), and pointed at the form once the server has the record.
+    const submittable = canSubmit(S.fw, f.id);
+    const tab = submittable ? window.open("about:blank", "_blank") : null;
     try {
       const saved = await api("firmware/validate", { method: "POST", body: JSON.stringify(body) });
       S.fw = await api("firmware");
-      toast(`Recorded ${label}: ${{ clean: "validated", issues: "validated with issues", failed: "failed" }[saved.result]} (manual, on this computer)`);
+      const recorded = `Recorded ${label}: ${{ clean: "validated", issues: "validated with issues", failed: "failed" }[saved.result]}`;
+      if (submittable && !tab) {
+        // the browser blocked the tab: keep the dialog open with the form's link instead
+        msg.className = "fw-i-msg";
+        msg.replaceChildren(`${recorded}. The browser blocked the GitHub tab: `,
+          h("a", { href: submitUrl(saved), target: "_blank", rel: "noopener", text: "open the report form",
+            onclick: () => setTimeout(() => dlg.close(), 0) }),
+          " to send it to the repository.");
+        save.hidden = drop.hidden = true;
+        return;
+      }
+      if (tab) { tab.opener = null; tab.location.href = submitUrl(saved); }
+      toast(`${recorded}. ` + (tab ? "Send it to the repository in the GitHub tab: tick Privacy, then Create."
+        : "Not on the top 30, so it stays on this computer."));
       dlg.close();
-    } catch (e) { msg.className = "fw-i-msg bad"; msg.textContent = e.message; save.disabled = false; }
+    } catch (e) { tab?.close(); msg.className = "fw-i-msg bad"; msg.textContent = e.message; save.disabled = false; }
   };
   dlg.showModal();
 }
