@@ -2,7 +2,8 @@
 # (adds "supersededBy" to firmware/validated.json; see tools/fm1_watch.py), then publish
 # the Firmware page's data for the homepage (docs/data/firmware.json; see tools/fm1_site.py).
 # After a complete scan, the same ranking also becomes firmware/directory.json, the leaderboard
-# a fresh install shows before its first Check for updates.
+# a fresh install shows before its first Check for updates. A top-10 firmware without a catalog
+# entry gets a catalogue issue with a draft entry (tools/fm1_newcomers.py).
 # It also runs when a merge changes the validations or the catalog, so a merged validation reaches
 # the homepage right away. Its own commits don't start it again: pushes made with GITHUB_TOKEN
 # don't trigger workflows.
@@ -20,6 +21,7 @@ on:
 
 permissions:
   contents: write
+  issues: write     # file a catalogue issue for a top-10 newcomer (tools/fm1_newcomers.py)
 
 concurrency:
   group: watch-releases
@@ -60,3 +62,17 @@ jobs:
           else msg="Homepage: nightly firmware list"; fi
           git commit -m "$msg"
           git push
+      - name: File catalogue issues for top-10 newcomers
+        # a top-10 firmware without a catalog entry gets one issue with a draft entry; a failure
+        # here never undoes the steps above
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh label create catalogue --color 5319E7 --description "A firmware needs a catalog entry" 2>/dev/null || true
+          gh issue list --label catalogue --state all --limit 500 --json body > "$RUNNER_TEMP/catalogue-issues.json"
+          python -I tools/fm1_newcomers.py --existing "$RUNNER_TEMP/catalogue-issues.json" --out "$RUNNER_TEMP/newcomers"
+          for t in "$RUNNER_TEMP"/newcomers/*.title; do
+            [ -e "$t" ] || continue
+            gh issue create --title "$(head -n 1 "$t")" --label catalogue --body-file "${t%.title}.md"
+          done
