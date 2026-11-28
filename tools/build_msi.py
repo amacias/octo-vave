@@ -154,12 +154,14 @@ def msiexec(action, msi, log):
 def install_test(msi):
     """Install the MSI for this user, start the installed app on a spare port with a throwaway
     data folder, check it answers, then stop it and uninstall. Refuses when Octo-Vave is already
-    installed here: the test would replace that install and then remove it."""
+    installed here: the test would replace that install and then remove it.
+    Returns True (passed), False (failed) or None (didn't run)."""
     step(f"install test of {msi.name}")
     if (INSTALL_DIR / "Octo-Vave.exe").exists():
         print(f"  Octo-Vave is installed on this computer ({INSTALL_DIR}); the test would replace it and then")
-        print("  uninstall it. Uninstall it first (Settings > Apps), or test this MSI by hand.")
-        return False
+        print("  uninstall it. Uninstall it first (Settings > Apps), or test this MSI by hand,")
+        print("  then publish it with --untested.")
+        return None
     results, proc, home = [], None, Path(tempfile.mkdtemp(prefix="octovave-test-"))
     def check(name, ok, detail=""):
         results.append(ok)
@@ -238,7 +240,9 @@ def release_notes(info, prev_tag):
         f"Built from {info['commit'][:7]}.",
     ]
     if prev_tag:
-        log = git("log", "--format=- %s", f"{prev_tag}..{info['commit']}")
+        # Leave out merges and the nightly github-actions refreshes: the notes list real changes.
+        log = git("log", "--no-merges", "--perl-regexp", "--author=^((?!github-actions).)*$",
+                  "--format=- %s", f"{prev_tag}..{info['commit']}")
         if log:
             lines += ["", f"Changes since {prev_tag}:", "", *log.splitlines()[:40]]
     return "\n".join(lines) + "\n"
@@ -321,6 +325,8 @@ def main():
     if args.test:
         passed = install_test(msi)
         write_build_info(msi, version, dirty, sha, tested=passed)
+        if passed is None:
+            fail("install test didn't run (Octo-Vave is installed here); test by hand, then --publish with --untested")
         if not passed:
             fail("install test")
     print("\nOK")
