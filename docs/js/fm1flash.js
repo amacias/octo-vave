@@ -308,7 +308,7 @@ const STEPS = [["find", "Find the FM-1"], ["check", "Check the package"], ["load
  * when it can't be installed from here. `card`: the firmware card's main button (no Installer
  * link, the card has its own), with `title` for its tooltip.
  */
-export function installAction(v, opts, { card = false, title = "" } = {}) {
+export function installAction(v, opts, { card = false, title = "", label = "" } = {}) {
   if (!["clean", "issues"].includes(outcome(v))) return null;   // only passing validations
   if (!/\.fwsc$/i.test(v.file || "") || !v.sha256) {
     // FM-1 Open ships as a Workbench page that flashes itself
@@ -317,7 +317,7 @@ export function installAction(v, opts, { card = false, title = "" } = {}) {
   }
   const b = h("button", { class: card ? "fw-inst" : "ghost fw-install-btn",
     title: title || (opts.isStock ? `Put stock ${shortVer(v.version)} on the FM-1 (the validated file)` : `Install the validated ${nameVer(opts.name, v.version)} on the FM-1`) },
-    card && icon("flash"), `Install ${shortVer(v.version)}`);
+    card && icon("flash"), label || `Install ${shortVer(v.version)}`);
   b.onclick = () => openInstall(v, opts);
   return b;
 }
@@ -331,6 +331,9 @@ export function installAction(v, opts, { card = false, title = "" } = {}) {
  * Without stock (the homepage) the dialog installs over stock only and asks for stock first.
  * trial: v isn't a validation but a downloaded file under test (the app's Validate button):
  * the same pinning by sha256, worded as the downloaded file, with a warning.
+ * untested: v is the newest release, not validated (the homepage's Install Latest): a warning
+ * first; v.sha256 is the project's published checksum when it has one, else the file can't be
+ * checked and the dialog says so.
  */
 export function openInstall(v, o) {
   let file = null, stockFile = null, running = false, lastLeg = null;
@@ -349,7 +352,7 @@ export function openInstall(v, o) {
     goingBack && inst && isOneWay(ow, inst.id, inst.version) && h("li", { class: "warn", text: `The log says the FM-1 runs ${inst.label}. ${ow.note}` }),
     goingBack && !inst && h("li", { class: "warn", text: `Coming from Stock ${ow.from} or newer? ${ow.note}` }),
   ];
-  const fileMsg = h("p", { class: "fw-i-file", text: o.trial ? "Getting the downloaded file…" : "Getting the validated file…" });
+  const fileMsg = h("p", { class: "fw-i-file", text: o.trial ? "Getting the downloaded file…" : o.untested ? "Getting the release file…" : "Getting the validated file…" });
   const stockMsg = two && h("p", { class: "fw-i-file", text: `Getting the validated ${stockName}…` });
   const picker = h("input", { type: "file", accept: ".fwsc", hidden: true });
   const pick = h("div", { class: "fw-i-pick", hidden: true },
@@ -376,6 +379,7 @@ export function openInstall(v, o) {
       : "The FM-1 restarts twice and the whole update takes 2 to 3 minutes. Keep it plugged in and this page open until it says Done." }),
     h("ul", { class: "fw-i-notes" },
       o.trial && h("li", { class: "warn", text: `Not validated yet: this installs ${v.file} for your hands-on test. Nobody has recorded it working on an FM-1.` }),
+      o.untested && h("li", { class: "warn strong", text: `Untested: nobody has validated ${label} on a real FM-1 yet. It may not run, or may not go back to stock cleanly. Install Stable is the tested version.` }),
       outcome(v) === "issues" && h("li", { class: "warn", text: `Validated with issues: ${v.notes || v.checks || "see its record"}` }),
       oneWayNotes,
       inst?.id === "fm1open" && h("li", { class: "warn", text: "The log says FM-1 Open is on the FM-1. It doesn't answer this update protocol: go back to stock with its Workbench (Restore original V15) first." }),
@@ -396,8 +400,14 @@ export function openInstall(v, o) {
 
   const check = async (bytes, rec, el, who) => {
     const sum = await sha256Hex(bytes);
+    if (o.untested && rec === v && !rec.sha256) {
+      // no published checksum to compare: say so, and show the file's own
+      el.className = "fw-i-file warn";
+      el.textContent = `${who}: ${rec.file} (SHA256 ${sum.slice(0, 12)}…). The project publishes no checksum, so it can't be verified.`;
+      return true;
+    }
     const ok = sum === rec.sha256.toLowerCase();
-    const kind = o.trial && rec === v ? "downloaded" : "validated";
+    const kind = o.trial && rec === v ? "downloaded" : o.untested && rec === v ? "release" : "validated";
     el.className = "fw-i-file " + (ok ? "ok" : "bad");
     el.textContent = ok ? `✓ ${who}: ${rec.file}, the ${kind} file (SHA256 ${rec.sha256.slice(0, 12)}…)`
       : `That file isn't the ${kind} ${rec.file}: its SHA256 is ${sum.slice(0, 12)}…, the ${kind} one ${rec.sha256.slice(0, 12)}…`;

@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "updated": "2026-11-28",
-  "ranking": "Live ranking of free, open-source FM-1 firmware, rebuilt on every update check from the cicloid/awesome-fm-1 list (Custom firmware → Open source) and a GitHub repository search, scored ln(1+stars) + ln(1+total .fwsc downloads). Top 10 get cards, #11–#30 the list. Only projects with a GitHub release carrying a .fwsc image count. Free closed-source firmware (FM-1+VA, April OS) has no stars or download counts to compare, so it gets its own curated, unranked section. Paid firmware (Groove OS) is left out. Projects without a curated entry get a card from their GitHub metadata, marked \"not curated yet\". Offline fallback: firmware/directory.json.",
+  "ranking": "Live ranking of free, open-source FM-1 firmware, rebuilt on every update check from the cicloid/awesome-fm-1 list (Custom firmware → Open source) and a GitHub repository search, scored ln(1+stars) + ln(1+total .fwsc downloads). Top 10 get cards, #11–#30 the list. Only projects with a GitHub release carrying a .fwsc image count. Closed-source firmware is not listed, except FM-1+VA, the first custom firmware, shown with the originals (\"original\": true). Paid firmware (Groove OS) is left out. Projects without a curated entry get a card from their GitHub metadata, marked \"not curated yet\". Offline fallback: firmware/directory.json.",
   "discovery": {
     "searches": [
       "fm-1 firmware archived:false",
@@ -590,6 +590,7 @@
       "name": "FM-1+VA",
       "author": "Baud Girl",
       "kind": "community",
+      "original": true,
       "tagline": "The first custom firmware: VA engine + 64-step sequencer",
       "tags": [
         "Virtual analog",
@@ -621,46 +622,6 @@
         "revertNote": "No return-to-stock in its installer: M-UPGRADE with FM-1.fwsc (FM-1+VA 94 or later), or another installer's \"Return to official V15\".",
         "requires_stock_version": null,
         "requires_stock_note": "Installs over stock or other firmware. Its own Version 93 and earlier block M-UPGRADE; update to 94 or later before going back to stock.",
-        "install_method": [
-          "web"
-        ]
-      }
-    },
-    {
-      "id": "aprilos",
-      "name": "April OS",
-      "author": "beashoko",
-      "kind": "community",
-      "tagline": "SK-1-style sampler: record with your phone or laptop mic",
-      "tags": [
-        "32 samples",
-        "8-track seq",
-        "Loop editor",
-        "Mic recording"
-      ],
-      "art": {
-        "hue": 8,
-        "image": "img/fw/aprilos.png",
-        "credit": "https://github.com/beashoko/april-os/blob/HEAD/assets/readme/features.webp"
-      },
-      "links": {
-        "install": "https://beashoko.github.io/april-os/",
-        "docs": "https://github.com/beashoko/april-os#readme"
-      },
-      "summary": "Sampling firmware in the spirit of the Casio SK-1: no synth engines, only samples. 32 sample slots of three seconds, an eight-track sequencer, a sample and loop editor, and recording through a computer's or iPhone's microphone via the installer page. A Felucca fork; its repository holds the installer page, not the firmware source. Free.",
-      "install": "Web installer page (Chrome/Edge, USB); the firmware is built into the page, so there is no separate .fwsc to download. No return-to-stock button found: use M-UPGRADE with the library's FM-1.fwsc, or another project's \"Return to official V15\".",
-      "source": {
-        "type": "web",
-        "page": "https://beashoko.github.io/april-os/",
-        "versionPattern": "firmwareName:'AprilOS([A-Za-z]*[0-9][0-9.]*)\\.fwsc'"
-      },
-      "traits": {
-        "source": "closed",
-        "sourceNote": "Free; a Felucca fork whose repository holds only the installer page, not the firmware source.",
-        "revert": false,
-        "revertNote": "No return-to-stock button in its installer: M-UPGRADE with FM-1.fwsc, or another installer's \"Return to official V15\".",
-        "requires_stock_version": null,
-        "requires_stock_note": "No stock version required: the project's docs don't ask for one before installing.",
         "install_method": [
           "web"
         ]

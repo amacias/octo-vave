@@ -30,8 +30,8 @@
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
   .wrap.wide { max-width: 1272px; }  /* firmware sections: room for 4 cards a row, as in the app */
   html { scroll-behavior: smooth; scroll-padding-top: 70px; }  /* section links stop below the sticky top bar */
-  header.hero { display: flex; align-items: center; gap: 16px; padding: 20px 0 4px; }
-  .hero img.octo { width: 64px; height: auto; flex: none; filter: none; }  /* not the card octopus of css/firmware.css */
+  header.hero { display: flex; align-items: center; gap: 14px; padding: 18px 0 0; }
+  .hero img.octo { width: 48px; height: auto; flex: none; filter: none; }  /* not the card octopus of css/firmware.css */
   .hero h1 { font-size: clamp(26px, 4vw, 34px); margin: 0; letter-spacing: -.01em; }
   .hero .by { color: var(--muted); font-style: italic; font-size: 15px; font-weight: 400; }
   .hero .tag { font-size: 16px; margin: 2px 0 0; color: var(--muted); }
@@ -70,21 +70,28 @@
   .gh { width: 18px; height: 18px; }
   @media (max-width: 560px) { .links a:not(.gh-link) { display: none; } }
   footer img { width: 40px; }
+  .app-head { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-bottom: 14px; }
+  .app-head h2 { margin: 0 6px 0 0; }
+  .app-head .btn { padding: 8px 16px; }
+  .shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+  .shots figure { margin: 0; }
+  .shots .shot { aspect-ratio: 16 / 10; object-fit: cover; object-position: top; }
+  .shots figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; text-align: center; }
   /* firmware sections: the app's cards and lists (css/firmware.css) on this page's controls */
   section.wrap.fwsec { padding-top: 32px; }
   .fwsec .lb-head { margin-bottom: 4px; }
   .fwsec .lb-head h2 { margin: 0; }
   .fwsec .fw-status { font-size: 13px; }
-  .fwsec .intro { color: var(--muted); font-size: 14px; margin: 0 0 4px; max-width: 80ch; }
   .fwsec .card { padding: 16px; border-radius: var(--radius); }  /* the app's card */
-  .fwsec .card .val-intro, .fwsec .card .val-foot { font-size: 13px; color: var(--muted); margin: 0 0 8px; }
-  .fwsec .card .val-foot { margin: 10px 0 0; }
   .fwsec .live { font-size: 14px; line-height: 1.45; }  /* the app's type size, so they lay out as on the Firmware page */
   .fwsec .live code { background: none; padding: 0; }
   .fwsec .btn { font-weight: 500; border-radius: 8px; gap: 6px; }
   .fwsec .btn.ghost { background: none; }
   .fwsec button { font: inherit; padding: 6px 12px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel-2); color: var(--ink); cursor: pointer; }
   .fwsec button.ghost { background: none; }
+  .fwsec button { display: inline-flex; align-items: center; gap: 6px; }
+  .fwsec button.fw-inst, .fwsec a.btn.fw-inst { font-weight: 500; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: none; }
+  .fwsec button.fw-validate.failed { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
   .fwsec button:hover, .fwsec .btn:hover { border-color: var(--muted); }
   .fwsec .mini-btn { padding: 1px 8px; font-size: 12px; }
   .fwsec .ic { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
@@ -103,101 +110,53 @@
   <div class="wrap wide topbar-in">
     <a class="brand" href="#top"><img src="img/octo.svg" alt="">Octo-Vave</a>
     <div class="links">
-      <a href="#leaderboard">Leaderboard</a>
-      <a href="#popular">Also popular</a>
+      <a href="#firmware">Firmware</a>
       <a href="#validated">Validated</a>
-      <a href="#install">Install App</a>
-      <a href="https://github.com/amacias/octo-vave/issues/new?template=validation-report.yml">Report a validation</a>
+      <a href="#app">App</a>
       <a class="gh-link" href="https://github.com/amacias/octo-vave"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>GitHub</a>
     </div>
   </div>
 </nav>
 <header class="hero wrap wide" id="top">
   <img class="octo" src="img/octo-hero.svg" alt="Octo-Vave: an orange octopus">
-  <div>
-    <h1>Octo-Vave <span class="by">by Artificial Music</span></h1>
-    <p class="tag">Every free firmware for the <b>M-VAVE FM-1</b>, ranked, with validated installs one click away.</p>
-  </div>
+  <h1>Octo-Vave <span class="by">for the M-VAVE FM-1</span></h1>
 </header>
 
-<section class="wrap wide fwsec" id="leaderboard">
+<section class="wrap wide fwsec" id="firmware">
   <div class="section-head lb-head">
-    <h2><img src="img/octo.svg" alt="">Firmware Leaderboard</h2>
-    <span class="muted fw-status" id="fwStatus">Loading the firmware list…</span>
+    <h2>Firmware</h2>
+    <span class="muted fw-status" id="fwStatus">Loading…</span>
   </div>
-  <p class="intro">Stock, FM-1 Open and the top community projects. An orange octopus <img class="inline-octo" src="img/octo.svg" alt="orange octopus">
-    means that version was installed, played and reverted to stock on a real FM-1.</p>
   <div class="live" id="fwLive"></div>
   <div class="live" id="fwMore"></div>
 </section>
 
-<section class="wrap wide" id="install">
-  <h2><img src="img/octo.svg" alt="">Install the Full Featured App</h2>
-  <p class="dl"><a class="btn primary" href="https://github.com/amacias/octo-vave/releases/latest/download/Octo-Vave-win64.msi">Download for Windows</a>
-    <span class="muted">Windows 10 or 11, 64-bit · <a href="https://github.com/amacias/octo-vave/releases/latest">release notes and SHA256</a></span></p>
-  <ol class="steps">
-      <li>Double-click <code>Octo-Vave-win64.msi</code>. It installs for you alone: no administrator prompt, no Python.
-        The installer isn't code-signed yet, so Windows may say <i>Windows protected your PC</i>: click <b>More info</b>, then <b>Run anyway</b>.</li>
-      <li>Open <b>Octo-Vave</b> from the Start menu or the desktop. A small window keeps it running (close it to stop) and the app opens in your browser.</li>
-      <li>In <b>Chrome or Edge</b> at <code>http://127.0.0.1:8765</code>, plug in the FM-1, press <b>Connect</b> and allow MIDI + SysEx.</li>
-      <li>Browse the Firmware page and look for the orange octopus.</li>
-  </ol>
-  <p class="muted alt">On macOS or Linux, or to run from source: install <b>Python 3</b> (standard library only),
-    <a href="https://github.com/amacias/octo-vave/archive/refs/heads/main.zip">download the ZIP</a> or <code>git clone</code> the repository,
-    and run <code>python server.py</code>.</p>
-</section>
-
-<section class="wrap" id="about">
-  <h2><img src="img/octo.svg" alt="">What it does</h2>
-  <div class="grid">
-    <div class="card"><h3>Finds every free firmware</h3><p>Official, the community top 10 ranked by stars and downloads, free closed-source projects, and the next 20. Paid firmware is never listed.</p></div>
-    <div class="card"><h3>Tags what you're getting</h3><p>Open or closed source, published checksum, one-click revert to stock, and how it installs: web, Python or M-UPGRADE.</p></div>
-    <div class="card"><h3>Checks every download</h3><p>Files land in a local library, verified against the SHA256 each project publishes.</p></div>
-    <div class="card"><h3>Validated on a real FM-1</h3><p>Installed, played, Sound-checked and reverted to stock. The exact file tested is pinned by its SHA256.</p></div>
-    <div class="card"><h3>Plays the FM-1</h3><p>A key bed modeled on the device, perform and FX controls, a DX7-style voice editor, a patch library and MIDI tools.</p></div>
-    <div class="card"><h3>Runs on your computer</h3><p>A small local server on 127.0.0.1 and a page in Chrome or Edge. No account, no cloud. Windows gets an installer; elsewhere it runs on Python.</p></div>
+<section class="wrap wide" id="app">
+  <div class="section-head app-head">
+    <h2>App</h2>
+    <a class="btn primary" href="https://github.com/amacias/octo-vave/releases/latest/download/Octo-Vave-win64.msi">Download for Windows</a>
+    <a class="muted" href="https://github.com/amacias/octo-vave/releases/latest">Release notes</a>
+    <a class="muted" href="https://github.com/amacias/octo-vave#run-from-source">macOS / Linux</a>
   </div>
-</section>
-
-<section class="wrap two">
-  <div><h2><img src="img/octo.svg" alt="">Play it</h2><p class="muted">Play and shape the FM-1 from the browser: perform controls and FX, a keyboard, favorite patches and the voice editor. Customize picks what shows.</p><img class="shot" src="img/home.jpg" alt="FM-1 Home: perform controls and the FM-1 key bed"></div>
-  <div><h2><img src="img/octo.svg" alt="">Sound check</h2><p class="muted">Check by ear that the firmware on the FM-1 answers MIDI: each step plays a short test and you mark what you heard. Results are kept per firmware.</p><img class="shot" src="img/sound-check.jpg" alt="Sound check: guided listening tests"></div>
-</section>
-
-<section class="wrap">
-  <h2><img src="img/octo.svg" alt="">Voice design</h2>
-  <p class="muted">The FM-1 is a six-operator FM synth that speaks the DX7's SysEx. The Voice editor on FM-1 Home lays out
-    a whole DX7 voice, so you can design sounds in the browser and hear every move on the device.</p>
-  <img class="shot" src="img/voice-operators.png" alt="Operators 1 to 3 of a randomized voice: oscillator settings, envelope graphs, rates, levels and output">
-  <div class="grid" style="margin: 20px 0">
-    <div class="card"><h3>Six operators</h3><p>Ratio or fixed frequency, coarse, fine and detune, a four-rate, four-level envelope drawn as you shape it, output level, velocity and mod sensitivity. Switch any operator off to hear the others.</p></div>
-    <div class="card"><h3>32 algorithms</h3><p>Pick an algorithm and the editor names its carriers, so you know which operators you hear and which ones shape them. Feedback included.</p></div>
-    <div class="card"><h3>Pitch EG and LFO</h3><p>The global pitch envelope, LFO speed, delay, wave and key sync, pitch and amp mod depth, and transpose.</p></div>
-    <div class="card"><h3>Hear it live</h3><p>Live send writes each change to the FM-1 as you move it, as a DX7 parameter change (<code>F0 43 10 pp qq vv F7</code>). Send whole voice pushes all 156 parameters at once.</p></div>
-    <div class="card"><h3>Thousands of DX7 sounds</h3><p>Import any DX7 <code>.syx</code>: a single voice or a 32-voice bank, then pick a voice from the bank. Export yours the same way.</p></div>
-    <div class="card"><h3>Keep what you make</h3><p>Init, Randomize, then Save to Library with notes and tags. Notes come back with the patch; star it to pin it on FM-1 Home.</p></div>
+  <div class="shots">
+    <figure><img class="shot" src="img/home.jpg" alt="FM-1 Home"><figcaption>Play</figcaption></figure>
+    <figure><img class="shot" src="img/voice-operators.png" alt="Voice editor"><figcaption>Voice editor</figcaption></figure>
+    <figure><img class="shot" src="img/sound-check.jpg" alt="Sound check"><figcaption>Sound check</figcaption></figure>
   </div>
-  <p class="muted">DX7-compatible SysEx. The FM-1 doesn't send its current voice back, so the editor starts from INIT or an imported voice.
-    Live send writes each change as you move it. Edits change the active voice; save on the device to keep them there.
-    The voice editor targets the stock firmware; community firmware has its own sound engines.</p>
 </section>
 
 <footer class="wrap">
-  <img src="img/octo.svg" alt=""><br>
-  <a class="gh-link" href="https://github.com/amacias/octo-vave"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>amacias/octo-vave on GitHub</a><br>
-  <span class="foot-links"><a href="#install">Install App</a> ·
-    <a href="https://github.com/amacias/octo-vave/issues">Issues</a> · <a href="https://github.com/amacias/octo-vave/blob/main/VALIDATION.md">How validation works</a></span><br>
-  Octo-Vave · by Artificial Music · <a href="https://github.com/amacias/octo-vave/blob/main/LICENSE">MIT License</a><br>
-  Every firmware is the work of its authors. Not affiliated with or endorsed by M-VAVE. Flashing is at your own risk.
+  <a class="gh-link" href="https://github.com/amacias/octo-vave"><svg class="gh" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>amacias/octo-vave</a><br>
+  Octo-Vave · Artificial Music · <a href="https://github.com/amacias/octo-vave/blob/main/LICENSE">MIT</a> · Not affiliated with M-VAVE. Flashing is at your own risk.
 </footer>
 
 <script type="module">
   // The Firmware section renders with the app's own card code (js/fwcards.js, a copy of web/fwcards.js)
   // from the nightly snapshot docs/data/firmware.json (tools/fm1_site.py). Read from the repository
   // first, so a new snapshot shows before Pages republishes; this site's own copy is the fallback.
-  import { h, fwSections, fwDirectory, validatedSection, relTime, copySha, verKey, isBaseline, oneWayFor, installableState, outcome, BASELINE, failsOnBaseline }
-    from "./js/fwcards.js";
-  import { installAction } from "./js/fm1flash.js";
+  import { h, icon, fwSections, fwDirectory, validatedSection, relTime, verKey, isBaseline, oneWayFor, installableState, outcome, BASELINE, failsOnBaseline,
+    webOnly, webInstall } from "./js/fwcards.js";
+  import { installAction, openInstall } from "./js/fm1flash.js";
   const SNAPSHOTS = ["https://raw.githubusercontent.com/amacias/octo-vave/main/docs/data/firmware.json", "data/firmware.json"];
   const $ = (id) => document.getElementById(id);
 
@@ -211,23 +170,9 @@
     throw new Error("no snapshot");
   }
 
-  // The app's "All Validated Firmware" card; the homepage adds the SHA256 copy and Install to each line.
+  // "Validated": the app's list, each line with the card's two actions.
   function validatedCard(fw) {
-    const link = (href, text) => h("a", { href, text });
-    const card = validatedSection(fw, (v) => {
-      const copy = v.sha256 && h("button", { class: "ghost mini-btn copy", text: "SHA256", title: `Copy the full SHA256 of ${v.file || "the tested file"}:
-${v.sha256}` });
-      if (copy) copy.onclick = () => copySha(v, copy);
-      return [copy, !failsOnBaseline(fw, v) && installAction(v, installOpts(fw, v))];
-    }, {
-      note: h("p", { class: "val-intro" }, "The newest tested version of each firmware, from ",
-        link("https://github.com/amacias/octo-vave/blob/main/firmware/validated.json", "validated.json"),
-        ". Grey octopus (untested): a newer release hasn't been tested yet. ", h("b", { text: "Install" }),
-        " puts that exact file on your FM-1 (Chrome or Edge, USB cable), from stock V16; Install V16 on the Stock line takes it back to stock. ",
-        h("b", { text: "SHA256" }), " copies the checksum to compare a file you got elsewhere."),
-      foot: h("p", { class: "val-foot" }, "Tested one yourself? ",
-        link("https://github.com/amacias/octo-vave/issues/new?template=validation-report.yml", "Send a validation report"), "."),
-    });
+    const card = validatedSection(fw, (f) => [cardInstall(fw, f), cardLatest(fw, f)]);
     card.id = "validated";
     return card;
   }
@@ -258,22 +203,42 @@ ${v.sha256}` });
     };
   }
 
-  // A card's Install <version>, as in the app: its newest passing validation (Stock: V16, the
-  // baseline; none when that version failed on V16), with the same installer as the list.
-  // Release files download from More.
+  // Install Stable, as in the app: the newest passing validation (Stock: V16, the baseline; none
+  // when that version failed on V16), or the project's own installer when there's no file to flash.
   function cardInstall(fw, f) {
+    if (webOnly(fw, f)) return webInstall(f);
     const v = f.id === BASELINE.id
       ? (fw.validated || []).find((r) => isBaseline(r) && ["clean", "issues"].includes(outcome(r)))
       : installableState(fw, f)?.v;
-    return v && !failsOnBaseline(fw, v) ? installAction(v, installOpts(fw, v), { card: true }) : null;
+    return v && !failsOnBaseline(fw, v)
+      ? installAction(v, installOpts(fw, v), { card: true, label: "Install Stable", title: `Install the validated ${f.name} ${v.version}` }) : null;
+  }
+
+  // Install Latest: the newest stable release no passing validation covers. The homepage can't record
+  // a validation (that's the app), so it installs it after the dialog's "untested" warning, pinned to
+  // the project's published checksum when there is one.
+  const OTHER_DEVICE = /[-_.](smk-?\d+|mke|elite)(?=[-_.])/i;   // builds for M-VAVE's other keyboards
+  function cardLatest(fw, f) {
+    if (f.id === BASELINE.id || webOnly(fw, f)) return null;
+    const rels = fw.releases?.sources?.[f.id]?.releases || [];
+    const st = installableState(fw, f);
+    // a stable version that failed on the baseline (FM-1+VA 102 on V16) is offered again for a retest
+    const retest = st && failsOnBaseline(fw, st.v);
+    const rel = retest ? rels.find((r) => verKey(r.version) === verKey(st.v.version)) || rels.find((r) => !r.prerelease)
+      : st ? (!st.current && rels.find((r) => verKey(r.version) === verKey(st.newer.version))) : rels.find((r) => !r.prerelease);
+    const asset = rel && rel.assets?.find((a) => /\.fwsc$/i.test(a.name) && !OTHER_DEVICE.test(a.name));
+    if (!asset) return null;
+    const v = { id: f.id, version: rel.version, file: asset.name, sha256: rel.sha256files?.[asset.name] || asset.sha256 || null };
+    const b = h("button", { class: "ghost fw-validate" + (retest ? " failed" : ""), title: retest ? `${f.name} ${rel.version} failed on stock ${BASELINE.version}: install it to test again` : `${f.name} ${rel.version} hasn't been validated on a real FM-1` },
+      icon("flash"), "Install Latest");
+    b.onclick = () => openInstall(v, { ...installOpts(fw, v), untested: true });
+    return b;
   }
 
   loadSnapshot().then((fw) => {
-    $("fwStatus").textContent = `Updated nightly from GitHub and awesome-fm-1 · ${relTime(fw.generated_at)}`;
-    $("fwLive").replaceChildren(...fwSections(fw, { install: (f) => cardInstall(fw, f) }, { merged: true, boxed: true }).nodes);
-    // the app's cards below the leaderboard: Also Popular (from #13: the homepage shows 12 cards), then All Validated
-    const dir = fwDirectory(fw, { from: 12 });
-    if (dir) dir.id = "popular";
+    $("fwStatus").textContent = `Updated ${relTime(fw.generated_at)}`;
+    $("fwLive").replaceChildren(...fwSections(fw, { stable: (f) => cardInstall(fw, f), latest: (f) => cardLatest(fw, f) }, { boxed: true }).nodes);
+    const dir = fwDirectory(fw);
     $("fwMore").replaceChildren(dir || "", validatedCard(fw));
   }).catch(() => {
     $("fwStatus").replaceChildren("Couldn't load the firmware list here; see ",

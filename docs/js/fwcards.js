@@ -34,8 +34,19 @@ export function fwDirectory(fw, { from = 10, bare = false } = {}) {
   const dir = (fw.ranked || []).slice(from);
   if (!dir.length) return null;
   const range = `#${dir[0].rank}–#${dir[dir.length - 1].rank}`;
+  if (!bare) {
+    const list = fwDirList(fw, dir);
+    return h("section", { class: "card dir" },
+      h("div", { class: "section-head" }, h("h3", { text: "Also popular" }),
+        h("a", { class: "muted", href: fw.discovery?.source || "https://github.com/cicloid/awesome-fm-1", target: "_blank", rel: "noopener", text: "full list ↗" })),
+      list);
+  }
   const full = h("a", { class: "muted", href: fw.discovery?.source || "https://github.com/cicloid/awesome-fm-1", target: "_blank", rel: "noopener", text: "full list ↗" });
-  const list = h("ol", { class: "dir-list" }, dir.map((p) => {
+  return { range, full, list: fwDirList(fw, dir) };
+}
+
+function fwDirList(fw, dir) {
+  return h("ol", { class: "dir-list" }, dir.map((p) => {
       const f = fw.catalog.find((c) => c.id === p.id);
       const val = f && validationState(fw, f);
       const lat = p.latest ? `\nLatest ${shortVer(p.latest.version)} · ${p.latest.date}` : "";
@@ -47,56 +58,52 @@ export function fwDirectory(fw, { from = 10, bare = false } = {}) {
           p.desc && h("span", { class: "dir-desc", text: " · " + p.desc })),
         h("span", { class: "dir-stats", text: `★ ${fmtNum(p.stars)}  ⬇ ${fmtNum(p.downloads)}` }));
     }));
-  if (bare) return { range, full, list };
-  return h("section", { class: "card dir" },
-    h("div", { class: "section-head" }, h("h3", { text: `Also popular · ${range}` }), full),
-    list);
 }
 
-/**
- * The "All Validated Firmware" card (app and homepage): head with counts, an optional `note`
- * under it, the rows of validatedList(fw, extra), and an optional `foot`.
- */
-export function validatedSection(fw, extra, { note = null, foot = null, empty = "Nothing validated yet." } = {}) {
-  const recs = latestValidations(fw);
-  const n = (o) => recs.filter((v) => outcome(v) === o).length;
-  const rows = validatedList(fw, extra);
+/** The "Validated" card (app and homepage): the rows of validatedList(fw, actions). */
+export function validatedSection(fw, actions, { empty = "Nothing validated yet." } = {}) {
+  const rows = validatedList(fw, actions);
   return h("section", { class: "card val" },
-    h("div", { class: "section-head" },
-      h("h3", {}, octo("Validated"), " All Validated Firmware"),
-      h("span", { class: "muted", text: [`${n("clean")} validated`, n("issues") && `${n("issues")} with issues`, n("failed") && `${n("failed")} failed`].filter(Boolean).join(" · ") })),
-    note, rows.length ? rows : h("p", { class: "muted", text: empty }), foot);
+    h("div", { class: "section-head" }, h("h3", { text: "Validated" })),
+    rows.length ? h("div", { class: "val-list" }, rows) : h("p", { class: "muted", text: empty }));
 }
 
 /**
- * "All validated firmware": one line per firmware with its newest tested version
- * (latestValidations), grey when a newer stable release hasn't been tested.
- * `extra(v)` appends the page's own controls (the app: Submit, Install <version>, Validate <version>;
- * the homepage: SHA256 copy + Install <version>).
+ * The record a firmware's validated line shows: Stock's baseline, else its newest passing
+ * validation (what Install Stable puts on the FM-1), else its newest failed one. With
+ * `current` false when a newer stable release hasn't been tested.
  */
-export function validatedList(fw, extra = () => null) {
-  const name = (id) => fw.catalog.find((f) => f.id === id)?.name || id;
-  return latestValidations(fw)
-    .sort((a, b) => name(a.id).localeCompare(name(b.id)) || newerFirst(a, b) || String(b.date).localeCompare(String(a.date)))
-    .map((v) => {
-      const base = keptBaseline(fw, v);
-      const st = base ? { current: true } : validationState({ ...fw, validated: [v] }, { id: v.id });
-      const o = outcome(v);
-      const tip = validationTip(v) + (st.current ? "" : `\nNewer release ${shortVer(st.newer.version)} hasn't been tested yet.`)
-        + (base ? `\nThe baseline: every Install goes back to stock ${BASELINE.version} first, and every validation reverts to it.` : "");
-      return h("div", { class: "val-row " + o, title: tip },
+export function shownValidation(fw, f) {
+  if (f.id === BASELINE.id) {
+    const v = (fw.validated || []).find((r) => isBaseline(r) && outcome(r) !== "failed");
+    if (v) return { v, current: true };
+  }
+  return installableState(fw, f) || validationState(fw, f);
+}
+
+/**
+ * "Validated": one line per listed firmware with a validation, in columns: octopus, name and
+ * version, test date, tagline, then on the right a newer untested version, Install Latest and
+ * Install Stable (`actions(f, v)` returns [stable, latest]). The details (steps, checks, notes,
+ * stock) are in the line's tooltip.
+ */
+export function validatedList(fw, actions = () => null) {
+  return fw.catalog.filter(isListed)
+    .map((f) => ({ f, st: shownValidation(fw, f) }))
+    .filter(({ st }) => st)
+    .sort((a, b) => a.f.name.localeCompare(b.f.name))
+    .map(({ f, st }) => {
+      const v = st.v;
+      const tip = validationTip(v) + (st.current ? "" : `\nNewer release ${shortVer(st.newer.version)} hasn't been tested yet.`);
+      const [stable, latest] = [].concat(actions(f, v) || []);
+      return h("div", { class: "val-row " + outcome(v), title: tip, "data-id": f.id },
         octoFor(v, tip, st.current),
-        h("b", { text: name(v.id) }),
-        h("span", { class: "mono", text: shortVer(v.version) }),
-        stockSeal(v),
-        !st.current && h("span", { class: "val-newer", text: `newer ${shortVer(st.newer.version)}` }),
-        h("span", { class: "muted", text: v.date }),
-        o !== "clean" && h("span", { class: "val-label " + o, text: o === "issues" ? "with issues" : "failed" }),
-        base && h("span", { class: "val-label baseline", title: `Stock ${BASELINE.version} stays the baseline: every Install goes back to it first`, text: "baseline" }),
-        v.method === "manual" && h("span", { class: "val-label manual", title: MANUAL_TIP(v), text: v.local ? "manual · this computer" : "manual" }),
-        h("span", { class: "val-steps " + o, text: stepsText(v) }),
-        h("span", { class: "val-note", text: v.notes || "" }),
-        extra(v));
+        h("span", { class: "val-name" }, h("b", { text: f.name }), " ", h("span", { class: "mono", text: shortVer(v.version) })),
+        h("span", { class: "val-date muted", text: v.date }),
+        h("span", { class: "val-desc muted", text: f.tagline || "" }),
+        h("span", { class: "val-new" }, !st.current && st.newer && [h("span", { class: "ver-new", text: "new" }), " ", h("span", { class: "mono", text: shortVer(st.newer.version) })]),
+        h("span", { class: "val-act" }, latest),
+        h("span", { class: "val-act" }, stable));
     });
 }
 
@@ -283,8 +290,6 @@ export function latestValidations(fw) {
   });
 }
 
-/** The baseline stock's line once a newer stock version has been tested: kept as the baseline, not outdated. */
-const keptBaseline = (fw, v) => isBaseline(v) && (fw.validated || []).some((r) => r.id === v.id && isValidated(r) && newerFirst(r, v) < 0);
 
 /**
  * Comparable version: "ghoulbox-v2.3.2", "v2.3.2" and "2.3.2" are the same release,
@@ -367,130 +372,121 @@ export function relTime(d) {
 }
 
 /**
- * One firmware card. `app` holds the page's actions:
- * { install(f) → Install <version> button or null, validate(f) → Validate <version> button or null,
- *   download(f, rel, asset, btn), fileRow(id, file), importFile(f, version, file), reveal(f), toast(msg, err) }.
- * The homepage passes only install: without download, release files are plain links and the
- * library block is left out.
+ * One firmware card. Face: screen, name, octopus, tagline, the two actions and the tags.
+ * More: icons, author and homepage, GitHub stats, description, then the repository facts and
+ * every release on one line (lined up across the row; a release's tag copies its SHA256).
+ * `app` holds the page's actions: { stable(f) → Install Stable (the validated version) or null,
+ * latest(f) → Install Latest (the newest release no passing validation covers) or null, toast(msg, err) }.
  */
 export function fwCard(f, fw, rank, app = null) {
   const src = fw.releases?.sources?.[f.id];
   const st = src?.stats;
-  const local = fw.library?.[f.id] || [];
-  const inst = fw.installed;
-  const isCurrent = inst?.id === f.id;
+  const isCurrent = fw.installed?.id === f.id;
   const rels = src?.releases || [];
   const latest = rels.find((r) => !r.prerelease) || rels[0];
-  const localFile = (ver, name) => local.find((l) => verKey(l.version) === verKey(ver) && l.name === name);
-  const haveLocal = (ver, name) => !!localFile(ver, name);
-  // A downloaded file is "validated" when a passing record (clean or with issues) pins it: by sha256, else by version.
-  const passed = (l) => !!l && (fw.validated || []).some((v) => v.id === f.id && ["clean", "issues"].includes(outcome(v))
-    && (v.sha256 ? v.sha256 === l.sha256 : verKey(v.version) === verKey(l.version)));
-  const gotLabel = (l) => (passed(l) ? "Validated" : "Downloaded");
-  const updateAvail = isCurrent && latest && verKey(inst.version) !== verKey(latest.version);
-  const fresh = latest?.date && Date.now() - Date.parse(latest.date) < 2 * 864e5
-    && !local.some((l) => verKey(l.version) === verKey(latest.version));
   const primary = latest?.assets.find((a) => /\.fwsc$/i.test(a.name)) || latest?.assets[0];
   const L = f.links || {};
-
-  const art = fwArt(f);
   const val = validationState(fw, f);
   const valBadge = val && octoFor(val.v, valTitle(val), val.current);
-  const flags = [
-    isCurrent && h("span", { class: "flag on", text: "ON DEVICE" }),
-    updateAvail && h("span", { class: "flag up", text: "UPDATE" }),
-    fresh && !updateAvail && h("span", { class: "flag new", text: "NEW" }),
-  ];
-
-  const linkBtn = (url, ic, label, title) => url && h("a", { class: "btn" + (label ? "" : " icon-only"), href: url, target: "_blank", rel: "noopener", title: title || label }, icon(ic), label);
-
-  // release files download from More (Install and Validate fetch what they need themselves)
-  const assetAction = (rel, a) => {
-    if (!app?.download) return a.url && h("a", { class: "btn ghost", href: a.url, rel: "noopener", text: "Download" });
-    const b = h("button", { class: "ghost", text: haveLocal(rel.version, a.name) ? "Re-download" : "Download" });
-    b.onclick = () => app.download(f, rel, a, b);
-    return b;
-  };
-  const relBlock = (rel) => h("div", { class: "rel" },
-    h("div", { class: "row" }, h("b", { text: rel.version }), h("span", { class: "muted", text: rel.date }),
-      rel.prerelease && h("span", { class: "badge warn", text: "pre-release" }),
-      (rel.sha256sums || Object.keys(rel.sha256files || {}).length > 0) && h("span", { class: "badge ok", text: "checksums" }),
-      rel.url && h("a", { href: rel.url, target: "_blank", rel: "noopener", text: "notes ↗" })),
-    rel.assets.length ? rel.assets.map((a) => h("div", { class: "asset" }, h("span", { class: "name", title: a.url, text: a.name }),
-      a.size ? h("span", { class: "muted", text: fmtBytes(a.size) }) : null,
-      haveLocal(rel.version, a.name) && h("span", { class: "badge ok", text: gotLabel(localFile(rel.version, a.name)).toLowerCase() }), assetAction(rel, a)))
-      : h("div", { class: "muted", text: "No installable files in this release." }));
-
-  let libBlock = null;
-  if (app?.fileRow) {
-    const impVer = h("input", { placeholder: "version", style: "width:100px" });
-    const impFile = h("input", { type: "file", hidden: true, accept: ".fwsc,.bin,.zip,.html" });
-    impFile.onchange = () => impFile.files[0] && app.importFile(f, impVer.value || "manual", impFile.files[0]);
-    libBlock = h("div", { class: "local" },
-      h("div", { class: "row" }, h("b", { text: `Downloaded files (${local.length})` }), h("span", { class: "grow" }),
-        impVer, h("button", { class: "ghost", text: "Import file…", onclick: () => impFile.click() }), impFile,
-        h("button", { class: "ghost", text: "Folder", onclick: () => app.reveal(f) })),
-      local.length ? local.map((l) => app.fileRow(f.id, l)) : h("div", { class: "muted", text: "Nothing downloaded yet." }));
-  }
-
   const iconLink = (url, ic, title) => url && h("a", { class: "mini", href: url, target: "_blank", rel: "noopener", title }, icon(ic));
-  // A library line only when it adds something: files kept, but not the latest release.
-  const olderOnly = local.length > 0 && !(primary && haveLocal(latest.version, primary.name));
+  const home = L.install || L.docs || L.repo;
+
+  // every release, one line: version, date, validated (green) / failed (red) / untested (grey).
+  // The tag copies the release's SHA256: the tested file's for a validated one, else the published one.
+  const recs = (fw.validated || []).filter((v) => v.id === f.id && isValidated(v));
+  const relTag = (rel) => {
+    const mine = recs.filter((v) => verKey(v.version) === verKey(rel.version));
+    const pass = mine.find((v) => outcome(v) !== "failed");
+    const o = pass ? "validated" : mine.length ? "failed" : "untested";
+    const sha = pass?.sha256 || mine[0]?.sha256 || releaseSha(fw, f, rel);
+    if (!sha) return h("span", { class: "rel-tag " + o, text: o, title: "No SHA256 published for this release" });
+    const tag = h("a", { href: "#", class: "rel-tag " + o, text: o, title: `Click to copy the SHA256\n${sha}` });
+    tag.onclick = (e) => { e.preventDefault(); copySha({ sha256: sha, version: `${f.name} ${shortVer(rel.version)}` }, tag, app?.toast); };
+    return tag;
+  };
+  const relLine = (rel) => h("div", { class: "rel-line" },
+    h("span", { class: "mono", text: shortVer(rel.version) }), h("span", { class: "muted", text: rel.date || "" }), relTag(rel));
 
   const more = h("details", { class: "fw-more" }, h("summary", { text: "More" }),
-    h("p", { text: f.summary }),
-    h("p", { class: "muted" }, h("b", { text: "Install: " }), f.install),
-    st && h("p", { class: "muted", text: `${st.license || "no license"} · ${st.releases} releases · last push ${st.pushed}` }),
-    rels.map(relBlock),
-    libBlock);
-  more.addEventListener("toggle", () => syncRow(more));
-
-  // Two parts on the row's shared tracks (CSS subgrid): the buttons start at the same height in
-  // every card of a row, and opening More only grows the lower part.
-  return h("div", { class: "fw-card" + (isCurrent ? " current" : ""), "data-id": f.id, style: `--h:${f.art?.hue ?? 20}` },
-    h("div", { class: "fw-top" }, h("div", { class: "fw-head" },
-      art,
-      h("div", { class: "fw-headtext" },
-        h("div", { class: "fw-title" }, rank && h("span", { class: "rank", text: `#${rank}` }), h("b", { text: f.name }),
-          h("span", { class: "grow" }), valBadge),
-        h("div", { class: "by" }, h("span", { class: "by-name", text: f.author }),
-          f.curated === false && h("span", { class: "fw-uncur", title: "Built from GitHub metadata: no curated catalog entry (screen, tagline) yet", text: "not curated yet" })),
-        h("div", { class: "fw-tag", text: f.tagline || "" }))),
-    h("div", { class: "fw-body" },
-      h("div", { class: "fw-chips" }, (f.tags || []).slice(0, 3).map((t) => h("span", { text: t }))),
-      h("div", { class: "fw-stats" },
-        flags,
-        st && h("span", { title: "GitHub stars" }, "★ ", fmtNum(st.stars)),
-        st?.downloads > 0 && h("span", { title: "Firmware downloads, all releases" }, "⬇ ", fmtNum(st.downloads)),
-        latest && h("span", { title: `${latest.version} · ${latest.date}` }, h("b", { text: shortVer(latest.version) }), " · " + relTime(latest.date)),
-        src?.error && !st && h("span", { class: "badge bad", title: src.error, text: "check failed" }),
-        src?.stale && st && h("span", { class: "fw-partial", title: src.stale, text: "cached" }),
-        !src && f.source?.type !== "manual" && h("span", { class: "muted", text: "press Check for updates" })),
-      valPin(val, app?.toast))),
-    h("div", { class: "fw-body fw-foot" },
-      // the two main actions, Install <validated version> and Validate <newest version>, then the project's links
-      h("div", { class: "fw-actions" },
-        app?.install?.(f),
-        app?.validate?.(f),
-        linkBtn(L.install, "ext", f.kind === "stock" ? "Updater" : "Installer", "Open the project's own installer"),
-        linkBtn(L.try, "play", "Try", "Play it in the browser, no FM-1 needed")),
-      // every card icon in one row: links, then traits, then the shown record's stock seal (V16 / V15)
+    h("div", { class: "fw-more-top" },
       h("div", { class: "fw-icons" },
         (L.docs || L.repo) && h("span", { class: "fw-tools" }, iconLink(L.docs, "doc", "Manual / docs"), iconLink(L.repo, "code", "Source code")),
         fwTraits(f, latest, primary),
         val && stockSeal(val.v)),
-      olderOnly && h("div", { class: "fw-lib" }, icon("check"), `${gotLabel(local[0])}: ${shortVer(local[0].version)} (older)`),
-      more));
+      h("div", { class: "by" }, h("span", { class: "by-name", text: f.author }),
+        home && h("a", { href: home, target: "_blank", rel: "noopener", text: "homepage ↗" }),
+        f.curated === false && h("span", { class: "fw-uncur", title: "Built from GitHub metadata: no curated catalog entry (screen, tagline) yet", text: "not curated yet" })),
+      (st || src?.error) && h("div", { class: "fw-stats" },
+        st && h("span", { title: "GitHub stars" }, "★ ", fmtNum(st.stars)),
+        st?.downloads > 0 && h("span", { title: "Firmware downloads, all releases" }, "⬇ ", fmtNum(st.downloads)),
+        src?.error && !st && h("span", { class: "badge bad", title: src.error, text: "check failed" }),
+        src?.stale && st && h("span", { class: "fw-partial", title: src.stale, text: "cached" })),
+      f.summary && h("p", { text: f.summary })),
+    // from here on the cards of a row line up (alignRow)
+    h("div", { class: "fw-more-facts" },
+      st && h("p", { class: "muted", text: `${st.license || "no license"} · ${st.releases} releases · updated ${st.pushed}` }),
+      rels.length > 0 && h("div", { class: "rel-list" }, rels.map(relLine))));
+  more.addEventListener("toggle", () => syncRow(more));
+
+  const title = [f.name, f.tagline].filter(Boolean).join(": ");
+  return h("div", { class: "fw-card" + (isCurrent ? " current" : ""), "data-id": f.id, style: `--h:${f.art?.hue ?? 20}` },
+    h("div", { class: "fw-head", title },
+      fwArt(f),
+      h("div", { class: "fw-headtext" },
+        h("div", { class: "fw-title" }, rank && h("span", { class: "rank", text: `#${rank}` }), h("b", { text: f.name }),
+          h("span", { class: "grow" }), valBadge),
+        h("div", { class: "fw-tag", text: f.tagline || "" }))),
+    h("div", { class: "fw-actions" }, app?.stable?.(f), app?.latest?.(f)),
+    // always there (even empty): the card's four parts sit on the row's shared tracks, so More lines up
+    h("div", { class: "fw-chips" }, (f.tags || []).slice(0, 3).map((t) => h("span", { text: t }))),
+    more);
+}
+
+/** The published SHA256 of a release's FM-1 file, or of the same file in the app's library. */
+function releaseSha(fw, f, rel) {
+  const a = (rel.assets || []).find((x) => /\.fwsc$/i.test(x.name) && !/[-_.](smk-?\d+|mke|elite)(?=[-_.])/i.test(x.name));
+  if (!a) return null;
+  const lib = (fw.library?.[f.id] || []).find((l) => verKey(l.version) === verKey(rel.version) && l.name === a.name);
+  return rel.sha256files?.[a.name] || a.sha256 || lib?.sha256 || null;
 }
 
 /** Opening or closing "More" on a card does the same for the other cards in its grid row. */
 function syncRow(more) {
   const card = more.closest(".fw-card");
   if (!card?.parentElement) return;
-  for (const c of card.parentElement.children) {
-    const d = c !== card && c.offsetTop === card.offsetTop && c.querySelector("details.fw-more");
+  const row = [...card.parentElement.children].filter((c) => c.offsetTop === card.offsetTop);
+  for (const c of row) {
+    const d = c !== card && c.querySelector("details.fw-more");
     if (d && d.open !== more.open) d.open = more.open;
   }
+  requestAnimationFrame(() => alignRow(row));
+}
+
+/** Open More in a row: start every card's facts and release list at the same height. */
+function alignRow(row) {
+  const facts = row.map((c) => c.querySelector("details.fw-more[open] .fw-more-facts")).filter(Boolean);
+  facts.forEach((el) => { el.style.marginTop = ""; });
+  if (facts.length < 2) return;
+  const tops = facts.map((el) => el.getBoundingClientRect().top);
+  const max = Math.max(...tops);
+  facts.forEach((el, i) => { el.style.marginTop = `${max - tops[i]}px`; });
+}
+
+// a resized window reflows the rows: line the open ones up again
+if (typeof window !== "undefined") {
+  let t = 0;
+  window.addEventListener("resize", () => {
+    clearTimeout(t);
+    t = setTimeout(() => {
+      const rows = new Map();
+      for (const c of document.querySelectorAll(".fw-card")) {
+        if (!c.querySelector("details.fw-more[open]")) continue;
+        const key = `${c.parentElement && [...document.querySelectorAll(".fw-cards")].indexOf(c.parentElement)}:${c.offsetTop}`;
+        (rows.get(key) || rows.set(key, []).get(key)).push(c);
+      }
+      for (const row of rows.values()) alignRow(row);
+    }, 150);
+  });
 }
 
 /** Copy a validated file's full sha256; `toast` reports the result (the homepage flashes the button instead). */
@@ -505,56 +501,39 @@ export function copySha(v, btn, toast) {
     .then(() => say(`SHA256 of ${v.file || v.version} copied`), () => say("Couldn't copy: select it from the tooltip", true));
 }
 
-/** The exact file a validation tested (sha256 pinned in validated.json), to compare a download against. */
-function valPin(val, toast) {
-  const v = val?.v;
-  if (!v?.sha256) return null;
-  const tip = `${OUTCOME_LABEL[outcome(v)]}: ${v.file || v.version}\nsha256 ${v.sha256}\n`
-    + "Check a file you got elsewhere: certutil -hashfile FILE SHA256 (Windows) or shasum -a 256 FILE (macOS, Linux)";
-  const copy = h("button", { class: "ghost mini-btn", text: "Copy", title: "Copy the full SHA256" });
-  copy.onclick = () => copySha(v, copy, toast);
-  return h("div", { class: "fw-pin", title: tip },
-    octo("Tested file", outcome(v) + (val.current ? "" : " older")),
-    h("span", { class: "muted", text: `tested ${shortVer(v.version)} sha256` }),
-    h("code", { text: `${v.sha256.slice(0, 8)}…${v.sha256.slice(-6)}` }),
-    copy);
+/** No file Octo-Vave can flash: no release lists a .fwsc (FM-1 Open's Workbench page). */
+export function webOnly(fw, f) {
+  const rels = fw.releases?.sources?.[f.id]?.releases;
+  return !!f.links?.install && !!rels?.length && !rels.some((r) => (r.assets || []).some((a) => /\.fwsc$/i.test(a.name)));
+}
+/** Install Stable for webOnly firmware: the project's own installer page. */
+export function webInstall(f) {
+  return h("a", { class: "btn fw-inst", href: f.links.install, target: "_blank", rel: "noopener",
+    title: `${f.name} installs from its own page` }, icon("flash"), "Install Stable ↗");
 }
 
-const CLOSED_TIP = "Free firmware without public source. Not ranked: there are no GitHub stars or download counts to compare. Paid firmware is never listed.";
+/** The originals: M-VAVE's own firmware, plus catalog entries marked "original" (FM-1+VA, the
+ *  first custom firmware). */
+export const isOriginal = (f) => !!f && (f.kind !== "community" || f.original === true);
+/** Firmware the pages show: the originals and open source. Closed-source community firmware isn't listed. */
+export const isListed = (f) => !!f && (isOriginal(f) || f.traits?.source !== "closed");
 
 /**
- * The card sections of the Firmware page, in order: legend, Official, community top 10,
- * free closed source. With `merged` (the homepage) the community is one group instead: the
- * top 12 open source, then up to 3 closed source. Returns { nodes, carded } so the caller can
- * list files without a card.
+ * The card sections of the Firmware page: Originals, then the top 10 (server-ranked open source,
+ * by ln(1+stars) + ln(1+downloads)). `boxed` (the homepage) puts each group in a card box.
+ * Returns { nodes, carded } so the caller can list files without a card.
  */
-export function fwSections(fw, app = null, { merged = false, boxed = false } = {}) {
-  // Community cards = the live top 10 (server-ranked by ln(1+stars) + ln(1+downloads)).
+export function fwSections(fw, app = null, { boxed = false } = {}) {
   const byId = new Map(fw.catalog.map((f) => [f.id, f]));
-  const official = fw.catalog.filter((f) => f.kind !== "community");
-  const top = (fw.ranked || []).slice(0, merged ? 12 : 10).filter((p) => byId.has(p.id));
-  // Free closed-source firmware has no stars or download counts to rank by: curated, shown unranked.
-  const closed = fw.catalog.filter((f) => f.kind === "community" && f.traits?.source === "closed").slice(0, merged ? 3 : undefined);
-  const carded = new Set([...official, ...closed].map((f) => f.id).concat(top.map((p) => p.id)));
-  const topCards = top.map((p) => fwCard(byId.get(p.id), fw, p.rank, app));
-  const closedCards = closed.map((f) => fwCard(f, fw, null, app));
-  // A group of cards under its heading; `boxed` (the homepage) puts each group in a card box
-  // with a small heading, like Also Popular and All Validated Firmware below it.
+  const originals = fw.catalog.filter(isOriginal);
+  const top = (fw.ranked || []).filter((p) => byId.has(p.id) && isListed(byId.get(p.id)) && !isOriginal(byId.get(p.id))).slice(0, 10);
+  const carded = new Set(originals.map((f) => f.id).concat(top.map((p) => p.id)));
   const group = (title, cards) => boxed
-    ? h("section", { class: "card fw-group" }, h("div", { class: "section-head" }, h("h3", {}, ...title)), h("div", { class: "fw-cards" }, cards))
-    : [h("h2", { class: "fw-section" }, ...title), h("div", { class: "fw-cards" }, cards)];
-  const info = (title) => h("span", { class: "info", title, text: "ⓘ" });
+    ? h("section", { class: "card fw-group" }, h("div", { class: "section-head" }, h("h3", { text: title })), h("div", { class: "fw-cards" }, cards))
+    : [h("h2", { class: "fw-section", text: title }), h("div", { class: "fw-cards" }, cards)];
   const nodes = [
-    h("div", { class: "fw-legend-row" }, octoLegend(fw), h("span", { class: "legend-sep" }), traitLegend()),
-    group(["Official"], official.map((f) => fwCard(f, fw, null, app))),
+    group("Originals", originals.map((f) => fwCard(f, fw, null, app))),
+    group("Top 10", top.map((p) => fwCard(byId.get(p.id), fw, p.rank, app))),
   ];
-  if (merged) {
-    nodes.push(group([`Community · top ${top.length} free firmware `, info(`${fw.ranking || ""}
-Closed source, at the end: ${CLOSED_TIP}`)],
-      [...topCards, ...closedCards]));
-    return { nodes: nodes.flat(), carded };
-  }
-  nodes.push(group(["Community · top 10 free & open source ", info(fw.ranking || "")], topCards));
-  if (closed.length) nodes.push(group(["Community · free, closed source ", info(CLOSED_TIP)], closedCards));
   return { nodes: nodes.flat(), carded };
 }
