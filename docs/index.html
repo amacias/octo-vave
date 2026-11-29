@@ -28,7 +28,7 @@
   body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
   a { color: var(--accent); }
   .wrap { max-width: 1040px; margin: 0 auto; padding: 0 16px; }
-  .wrap.wide { max-width: 1272px; }  /* firmware sections: room for 4 cards a row, as in the app */
+  .wrap.wide { max-width: 1392px; }  /* firmware sections: the app's width, 5 cards a row */
   html { scroll-behavior: smooth; scroll-padding-top: 70px; }  /* section links stop below the sticky top bar */
   header.hero { display: flex; align-items: center; gap: 14px; padding: 18px 0 0; }
   .hero img.octo { width: 48px; height: auto; flex: none; filter: none; }  /* not the card octopus of css/firmware.css */
@@ -93,6 +93,7 @@
   .fwsec button.fw-inst, .fwsec a.btn.fw-inst { font-weight: 500; color: var(--accent); border-color: color-mix(in srgb, var(--accent) 55%, var(--line)); background: none; }
   .fwsec button.fw-validate.failed { color: var(--bad); border-color: color-mix(in srgb, var(--bad) 55%, var(--line)); }
   .fwsec button:hover, .fwsec .btn:hover { border-color: var(--muted); }
+  .fwsec .fw-actions .btn, .fwsec .fw-actions button { font-size: 12px; padding: 3px 8px; gap: 5px; white-space: nowrap; }  /* the app's card button size */
   .fwsec .mini-btn { padding: 1px 8px; font-size: 12px; }
   .fwsec .ic { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; flex: none; }
   .fwsec .badge { font-size: 11px; padding: 2px 8px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); color: var(--muted); }

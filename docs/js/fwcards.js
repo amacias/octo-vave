@@ -433,10 +433,10 @@ export function fwCard(f, fw, rank, app = null) {
     h("div", { class: "fw-head", title },
       fwArt(f),
       h("div", { class: "fw-headtext" },
-        h("div", { class: "fw-title" }, rank && h("span", { class: "rank", text: `#${rank}` }), h("b", { text: f.name }),
-          h("span", { class: "grow" }), valBadge),
+        h("div", { class: "fw-title" }, h("b", { text: f.name }),
+          h("span", { class: "grow" }), rank && h("span", { class: "rank", text: `#${rank}` })),
         h("div", { class: "fw-tag", text: f.tagline || "" }))),
-    h("div", { class: "fw-actions" }, app?.stable?.(f), app?.latest?.(f)),
+    h("div", { class: "fw-actions" }, valBadge, app?.stable?.(f), app?.latest?.(f)),
     // always there (even empty): the card's four parts sit on the row's shared tracks, so More lines up
     h("div", { class: "fw-chips" }, (f.tags || []).slice(0, 3).map((t) => h("span", { text: t }))),
     more);
