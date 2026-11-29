@@ -194,7 +194,8 @@
       },
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_601; the package header says FM-1_6010003); its own General MIDI sounds played notes on ch 1-3 at the right pitch on the FM-1's USB audio, ch 10 quieter; sends MIDI clock; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
-      "notes": "MIDI port 'CTL-1 FM-1', USB audio 'Line (Felucca)'. A MIDI controller firmware; the build with Bluetooth (ctl-1.0.3.fwsc) was tested, Bluetooth not tried. Screen, knobs and keys not checked."
+      "notes": "MIDI port 'CTL-1 FM-1', USB audio 'Line (Felucca)'. A MIDI controller firmware; the build with Bluetooth (ctl-1.0.3.fwsc) was tested, Bluetooth not tried. Screen, knobs and keys not checked.",
+      "supersededBy": "v1.1"
     },
     {
       "id": "dub-1",
@@ -437,7 +438,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_958); notes on ch 1-3 and 10 sounded at the right pitch on the FM-1's USB audio; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Frodhes FM-1', USB audio 'Line (Frodhes FM-1)'. Plain frodhes-0.9.8.fwsc (not the smk37/mke builds). Screen, knobs and keys not checked.",
-      "supersededBy": "v0.9.15"
+      "supersededBy": "v0.9.16"
     },
     {
       "id": "ghoulbox",
@@ -550,7 +551,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_100; the package header says FM-1_10001400); notes on ch 2 sounded on the FM-1's USB audio (bright, percussive), ch 3 faint, ch 1 and 10 silent; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'LOOM-8 FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v0.20"
+      "supersededBy": "v0.20.2"
     },
     {
       "id": "loom-8",
@@ -567,7 +568,8 @@
       "checks": "",
       "notes": "",
       "method": "manual",
-      "stock": "V16"
+      "stock": "V16",
+      "supersededBy": "v0.20.2"
     },
     {
       "id": "melodee",
