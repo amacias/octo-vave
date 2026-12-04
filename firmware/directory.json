@@ -1,6 +1,6 @@
 {
   "source": "https://github.com/cicloid/awesome-fm-1",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "note": "Offline fallback for the Firmware tab: the 30 most popular free, open-source FM-1 firmwares (cards #1-10, list #11-30) by ln(1+stars) + ln(1+.fwsc downloads). Refreshed nightly by .github/workflows/watch-releases.yml after a complete scan; by hand: python tools/fm1_discover.py --write.",
   "projects": [
     {
@@ -11,35 +11,35 @@
       "url": "https://github.com/isod89/sloop-fm1",
       "desc": "Live four-track groovebox by 3dSam: three synths plus a drum machine, 37 drum kits, punch-in FX, layer system, song mode, web editor",
       "license": "GPL-3.0",
-      "stars": 947,
-      "downloads": 17203,
-      "score": 16.607,
+      "stars": 958,
+      "downloads": 18357,
+      "score": 16.684,
       "curated": true
     },
     {
       "rank": 2,
-      "id": "melodee",
-      "repo": "keremimo/melodee",
-      "name": "Melodee",
-      "url": "https://github.com/keremimo/melodee",
-      "desc": "Felucca derivative that went its own way: ten engines, eight patterns per track, STUDIO workspaces, four-channel USB audio input, TR-808 kit",
-      "license": "GPL-3.0",
-      "stars": 233,
-      "downloads": 28489,
-      "score": 15.713,
-      "curated": true
-    },
-    {
-      "rank": 3,
       "id": "felucca",
       "repo": "hugelton/Felucca",
       "name": "Felucca",
       "url": "https://github.com/hugelton/Felucca",
       "desc": "Multi-engine synth firmware by Leo Kuroshita (H\u00fcgelton Instruments)",
       "license": "GPL-3.0",
-      "stars": 811,
-      "downloads": 7681,
-      "score": 15.646,
+      "stars": 814,
+      "downloads": 8762,
+      "score": 15.781,
+      "curated": true
+    },
+    {
+      "rank": 3,
+      "id": "melodee",
+      "repo": "keremimo/melodee",
+      "name": "Melodee",
+      "url": "https://github.com/keremimo/melodee",
+      "desc": "Felucca derivative that went its own way: ten engines, eight patterns per track, STUDIO workspaces, four-channel USB audio input, TR-808 kit",
+      "license": "GPL-3.0",
+      "stars": 234,
+      "downloads": 29358,
+      "score": 15.747,
       "curated": true
     },
     {
@@ -50,9 +50,9 @@
       "url": "https://github.com/illuminus5/skiff",
       "desc": "Six-track groovebox with fourteen synth and drum engines, 143 factory sounds, a 64-step sequencer with chords, ratchets, trig conditions and parameter locks\u2026",
       "license": "GPL-3.0",
-      "stars": 229,
-      "downloads": 12401,
-      "score": 14.864,
+      "stars": 231,
+      "downloads": 13153,
+      "score": 14.931,
       "curated": true
     },
     {
@@ -64,8 +64,8 @@
       "desc": "ReBirth-style groovebox by Charles Vestal: TR-909, TR-808, two TB-303s with TB-3PO acid generators and a breakbeat slicer, each with its own sequencer",
       "license": "GPL-3.0",
       "stars": 272,
-      "downloads": 5943,
-      "score": 14.3,
+      "downloads": 6940,
+      "score": 14.455,
       "curated": true
     },
     {
@@ -76,9 +76,9 @@
       "url": "https://github.com/Quixotic7/ChoralRootFM1",
       "desc": "Orchid-style chord instrument: one hand plays roots, the other shapes chords, with voicings, key modes, bass and a looper",
       "license": "GPL-3.0",
-      "stars": 115,
-      "downloads": 13692,
-      "score": 14.278,
+      "stars": 116,
+      "downloads": 13974,
+      "score": 14.307,
       "curated": true
     },
     {
@@ -89,9 +89,9 @@
       "url": "https://github.com/charlesvestal/fm1-amb",
       "desc": "Generative ambient machine inspired by Music for Airports that plays itself from power-on: tape loops of unequal length, gliding bass, Euclidean percussion",
       "license": "MPL-2.0",
-      "stars": 160,
-      "downloads": 4027,
-      "score": 13.382,
+      "stars": 161,
+      "downloads": 4366,
+      "score": 13.469,
       "curated": true
     },
     {
@@ -103,8 +103,8 @@
       "desc": "Single eight-voice analog-style polysynth after the classic American poly synths of 1979-84, with hard sync, cross-modulation, SEM-style filter morph\u2026",
       "license": "GPL-3.0",
       "stars": 75,
-      "downloads": 7531,
-      "score": 13.258,
+      "downloads": 7902,
+      "score": 13.306,
       "curated": true
     },
     {
@@ -115,9 +115,9 @@
       "url": "https://github.com/charlesvestal/fm1-loom",
       "desc": "OP-XY-inspired groovebox by Charles Vestal: eight colour-coded tracks, 85 factory presets, a 64-step sequencer with step tricks and parameter locks, weave\u2026",
       "license": "MPL-2.0",
-      "stars": 111,
-      "downloads": 3896,
-      "score": 12.986,
+      "stars": 112,
+      "downloads": 4356,
+      "score": 13.107,
       "curated": true
     },
     {
@@ -128,9 +128,9 @@
       "url": "https://github.com/joakimeriksson/fm1-dock",
       "desc": "Joakim Eriksson's one-install firmware: synths are modules in flash slots that you pick from the HOME screen and deploy over USB MIDI, with a browser console\u2026",
       "license": "GPL-3.0",
-      "stars": 70,
-      "downloads": 6026,
-      "score": 12.967,
+      "stars": 73,
+      "downloads": 6285,
+      "score": 13.05,
       "curated": true
     },
     {
@@ -142,8 +142,8 @@
       "desc": "Dungeon synth firmware by Jason Persinger: cathedral reverb, worn-tape effect, hurdy-gurdy engine with drones, dark ambient presets and an old-RPG screen",
       "license": "GPL-3.0",
       "stars": 98,
-      "downloads": 3200,
-      "score": 12.666,
+      "downloads": 3440,
+      "score": 12.739,
       "curated": true
     },
     {
@@ -154,9 +154,9 @@
       "url": "https://github.com/DeadActive/hortator",
       "desc": "Eight-track drum machine by DEADACTIVE with 808, 909 and Plaits drum models, samples, Mutable Instruments Grids, a pumping compressor and resonators",
       "license": "GPL-3.0",
-      "stars": 69,
-      "downloads": 4319,
-      "score": 12.62,
+      "stars": 73,
+      "downloads": 4423,
+      "score": 12.699,
       "curated": true
     },
     {
@@ -168,8 +168,8 @@
       "desc": "Experimental synthesizer firmware that grew out of SLOOP, with per-voice ENV2/ENV3 and LFO2/LFO3 modulation",
       "license": "GPL-3.0",
       "stars": 96,
-      "downloads": 2625,
-      "score": 12.448,
+      "downloads": 2870,
+      "score": 12.537,
       "curated": true
     },
     {
@@ -181,8 +181,8 @@
       "desc": "Omnichord-style chord harp by Charles Vestal: strum the white keys, pick chords on the black ones, with rhythm patterns and auto bass",
       "license": "GPL-3.0",
       "stars": 88,
-      "downloads": 2820,
-      "score": 12.433,
+      "downloads": 2905,
+      "score": 12.463,
       "curated": true
     },
     {
@@ -193,9 +193,9 @@
       "url": "https://github.com/ruppert/fmini-1",
       "desc": "Minimoog Model D emulation by Guilherme Ruppert with effects, arpeggiator and sequencer",
       "license": "GPL-3.0",
-      "stars": 59,
-      "downloads": 3360,
-      "score": 12.214,
+      "stars": 60,
+      "downloads": 3701,
+      "score": 12.328,
       "curated": true
     },
     {
@@ -207,8 +207,8 @@
       "desc": "Modular firmware platform derived from SLOOP: a firmware builder lets you pick which engines, kits and effects fit in flash",
       "license": "GPL-3.0",
       "stars": 42,
-      "downloads": 3968,
-      "score": 12.047,
+      "downloads": 4081,
+      "score": 12.076,
       "curated": false
     },
     {
@@ -220,25 +220,12 @@
       "desc": "Dark ambient, dungeon synth and deathdream firmware: four tracks, seven sound sources, long dark effects, a 64-step sequencer and one-key chords",
       "license": "GPL-3.0",
       "stars": 68,
-      "downloads": 2412,
-      "score": 12.023,
+      "downloads": 2524,
+      "score": 12.068,
       "curated": true
     },
     {
       "rank": 18,
-      "id": "tessera",
-      "repo": "Rastapopolix/tessera",
-      "name": "Tessera",
-      "url": "https://github.com/Rastapopolix/tessera",
-      "desc": "Generative firmware, formerly Melodee (Tess): 13 generators, song forms and modulation on four tracks",
-      "license": "GPL-3.0",
-      "stars": 41,
-      "downloads": 3351,
-      "score": 11.855,
-      "curated": false
-    },
-    {
-      "rank": 19,
       "id": "orbit",
       "repo": "dspaudio/orbit",
       "name": "ORBIT",
@@ -246,12 +233,38 @@
       "desc": "SLOOP-based groovebox with OP-1-inspired screens, sample tools and an event tape for moving what the four tracks play",
       "license": "GPL-3.0",
       "stars": 44,
-      "downloads": 3097,
-      "score": 11.845,
+      "downloads": 3603,
+      "score": 11.996,
       "curated": true
     },
     {
+      "rank": 19,
+      "id": "tessera",
+      "repo": "Rastapopolix/tessera",
+      "name": "Tessera",
+      "url": "https://github.com/Rastapopolix/tessera",
+      "desc": "Generative firmware, formerly Melodee (Tess): 13 generators, song forms and modulation on four tracks",
+      "license": "GPL-3.0",
+      "stars": 41,
+      "downloads": 3465,
+      "score": 11.888,
+      "curated": false
+    },
+    {
       "rank": 20,
+      "id": "remotefm1",
+      "repo": "Quixotic7/RemoteFM1",
+      "name": "RemoteFM1",
+      "url": "https://github.com/Quixotic7/RemoteFM1",
+      "desc": "Firmware that sends the keys, buttons and encoders to a computer as MIDI and draws the computer's screen output on the FM-1, so an emulator-built firmware can\u2026",
+      "license": "GPL-3.0",
+      "stars": 63,
+      "downloads": 2100,
+      "score": 11.809,
+      "curated": false
+    },
+    {
+      "rank": 21,
       "id": "ravel",
       "repo": "De-Pattern/Ravel_FM1",
       "name": "Ravel",
@@ -259,22 +272,9 @@
       "desc": "Eight-track groovebox for sound design where synth, struck and drum tracks trigger, excite and modulate one another, with thirteen synth engines, a graph\u2026",
       "license": "GPL-3.0",
       "stars": 37,
-      "downloads": 3414,
-      "score": 11.774,
+      "downloads": 3488,
+      "score": 11.795,
       "curated": true
-    },
-    {
-      "rank": 21,
-      "id": "remotefm1",
-      "repo": "Quixotic7/RemoteFM1",
-      "name": "RemoteFM1",
-      "url": "https://github.com/Quixotic7/RemoteFM1",
-      "desc": "Firmware that sends the keys, buttons and encoders to a computer as MIDI and draws the computer's screen output on the FM-1, so an emulator-built firmware can\u2026",
-      "license": "GPL-3.0",
-      "stars": 62,
-      "downloads": 2009,
-      "score": 11.749,
-      "curated": false
     },
     {
       "rank": 22,
@@ -285,8 +285,8 @@
       "desc": "Felucca fork adding superwave analog, a modulation matrix, latched drones, ratchets and synthesized drum kits",
       "license": "GPL-3.0",
       "stars": 41,
-      "downloads": 2871,
-      "score": 11.7,
+      "downloads": 2933,
+      "score": 11.722,
       "curated": true
     },
     {
@@ -297,9 +297,9 @@
       "url": "https://github.com/sbegueria/fm1-dub",
       "desc": "Generative dub techno machine that plays itself from power-on: chord stabs into a tape echo, FM pings, sub bass, kick, shaker and hat on an eight-bar\u2026",
       "license": "GPL-3.0",
-      "stars": 47,
-      "downloads": 2474,
-      "score": 11.685,
+      "stars": 46,
+      "downloads": 2589,
+      "score": 11.71,
       "curated": true
     },
     {
@@ -311,12 +311,25 @@
       "desc": "Chord instrument inspired by the Telepathic Instruments Orchid: every note becomes a chord with a bass underneath, while a pixel flower grows on screen",
       "license": "GPL-3.0",
       "stars": 36,
-      "downloads": 3054,
-      "score": 11.635,
+      "downloads": 3145,
+      "score": 11.665,
       "curated": true
     },
     {
       "rank": 25,
+      "id": "mutable-dreams",
+      "repo": "kidbee85-beep/mutable-dreams",
+      "name": "Mutable Dreams",
+      "url": "https://github.com/kidbee85-beep/mutable-dreams",
+      "desc": "Six-track generative instrument by Kid Bunka / Christoph Link: twelve engines, editable Biomes, user banks, shared effects and a browser instrument and live\u2026",
+      "license": "GPL-3.0",
+      "stars": 46,
+      "downloads": 2466,
+      "score": 11.661,
+      "curated": false
+    },
+    {
+      "rank": 26,
       "id": "frodhes",
       "repo": "leonardoMirabal/frodhes",
       "name": "Frodhes",
@@ -324,22 +337,9 @@
       "desc": "Physically modelled electric piano, vibraphone and marimba with no samples, plus effects, arpeggiator, sequencer, scales and a web emulator",
       "license": "GPL-3.0",
       "stars": 19,
-      "downloads": 5497,
-      "score": 11.608,
+      "downloads": 5676,
+      "score": 11.64,
       "curated": true
-    },
-    {
-      "rank": 26,
-      "id": "mutable-dreams",
-      "repo": "kidbee85-beep/mutable-dreams",
-      "name": "Mutable Dreams",
-      "url": "https://github.com/kidbee85-beep/mutable-dreams",
-      "desc": "Six-track generative instrument by Kid Bunka / Christoph Link: twelve engines, editable Biomes, user banks, shared effects and a browser instrument and live\u2026",
-      "license": "GPL-3.0",
-      "stars": 44,
-      "downloads": 2257,
-      "score": 11.529,
-      "curated": false
     },
     {
       "rank": 27,
@@ -350,8 +350,8 @@
       "desc": "Turns the FM-1 into a MIDI controller, with General MIDI sounds of its own",
       "license": "MPL-2.0",
       "stars": 31,
-      "downloads": 2609,
-      "score": 11.333,
+      "downloads": 2679,
+      "score": 11.359,
       "curated": true
     },
     {
@@ -363,8 +363,8 @@
       "desc": "QY70-style pocket arranger by Charles Vestal: a style plays a band of eight instruments steered by the chords you play, with General MIDI sounds from Sonivox\u2026",
       "license": "GPL-3.0",
       "stars": 30,
-      "downloads": 2520,
-      "score": 11.266,
+      "downloads": 2573,
+      "score": 11.287,
       "curated": true
     },
     {
@@ -376,8 +376,8 @@
       "desc": "Bitimbral synthesizer by OSCILL/R: two complete parts, three ways to play them together and a morph between two versions of every sound",
       "license": "GPL-3.0",
       "stars": 25,
-      "downloads": 2793,
-      "score": 11.193,
+      "downloads": 2969,
+      "score": 11.254,
       "curated": true
     },
     {
@@ -388,9 +388,9 @@
       "url": "https://github.com/InigoHernandez/mono2k",
       "desc": "Monomachine-style firmware: six mono machines, a 64-step sequencer with parameter locks, trig conditions and ratchets, a lofi bus and a 1-bit screen",
       "license": "GPL-3.0",
-      "stars": 38,
-      "downloads": 1756,
-      "score": 11.135,
+      "stars": 39,
+      "downloads": 1821,
+      "score": 11.197,
       "curated": false
     }
   ]
