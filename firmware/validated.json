@@ -213,7 +213,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_8010403); it starts playing on its own: USB audio running, MIDI out notes on ch 1-3 and 10 plus clock; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'DUB-1 FM-1', USB audio 'Line (Felucca)'. A groovebox: incoming notes don't stand out from what it plays. Screen, knobs and keys not checked.",
-      "supersededBy": "v1.6.1"
+      "supersededBy": "v1.6.2"
     },
     {
       "id": "duell",
@@ -314,7 +314,7 @@
       "notes": "This works amazingly well.  Having multiple firmwares in one image and quickly move between them.  Amazing job.",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v1.1.0"
+      "supersededBy": "v1.1.1"
     },
     {
       "id": "fm1open",
