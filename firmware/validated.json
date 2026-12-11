@@ -245,7 +245,7 @@
       "result": "clean",
       "checks": "sounds, keys and knobs work; generic sound check 1-4 heard (notes, channels, velocity, sustain); stock steps 1-4 also heard (notes, program change, reverb, distortion); keys sent as MIDI notes on ch 1; stock sound check passed after revert",
       "notes": "Under Felucca the FM-1 shows up as MIDI port 'Felucca' (USB 1209:0001, shared with AMB-1) and ignores MIDI identity requests. Return to official V15 asks for the unmodified FM-1.fwsc and saves a full backup first; worked first time. Arpeggiator not figured out during the test.",
-      "supersededBy": "v1.8.4"
+      "supersededBy": "v1.8.5"
     },
     {
       "id": "felucca",
@@ -261,7 +261,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_917); notes on ch 1-3 sounded at the right pitch on the FM-1's USB audio, ch 10 quieter; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Felucca', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v1.8.4"
+      "supersededBy": "v1.8.5"
     },
     {
       "id": "felucca",
@@ -279,7 +279,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v1.8.4"
+      "supersededBy": "v1.8.5"
     },
     {
       "id": "felucca",
@@ -296,7 +296,8 @@
       "checks": "",
       "notes": "",
       "method": "manual",
-      "stock": "V16"
+      "stock": "V16",
+      "supersededBy": "v1.8.5"
     },
     {
       "id": "fm1-dock",
