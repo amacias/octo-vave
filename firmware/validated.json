@@ -315,7 +315,7 @@
       "notes": "This works amazingly well.  Having multiple firmwares in one image and quickly move between them.  Amazing job.",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v1.1.2"
+      "supersededBy": "v1.1.3"
     },
     {
       "id": "fm1open",
@@ -556,7 +556,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_100; the package header says FM-1_10001400); notes on ch 2 sounded on the FM-1's USB audio (bright, percussive), ch 3 faint, ch 1 and 10 silent; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'LOOM-8 FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v0.34"
+      "supersededBy": "v0.35"
     },
     {
       "id": "loom-8",
@@ -574,7 +574,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v0.34"
+      "supersededBy": "v0.35"
     },
     {
       "id": "melodee",
@@ -638,7 +638,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_9533); notes on ch 1-3 and 10 sounded on the FM-1's USB audio, pitch about 30-45 cents flat (analog-style tuning?); reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Felucca', USB audio 'Line (Felucca)'. Plain obervave-3.3.2.fwsc (not the smk37/mke/elite builds). Screen, knobs and keys not checked.",
-      "supersededBy": "v3.9"
+      "supersededBy": "v4.0"
     },
     {
       "id": "obervave",
@@ -656,7 +656,7 @@
       "notes": "The ARP seems to get stuck sometimes on this new version.",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v3.9"
+      "supersededBy": "v4.0"
     },
     {
       "id": "obervave",
@@ -674,7 +674,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v3.9"
+      "supersededBy": "v4.0"
     },
     {
       "id": "official",
