@@ -362,7 +362,8 @@
       },
       "result": "clean",
       "checks": "installed from baudgirl.com's web installer, run and reverted to stock V15 by the owner on a real FM-1",
-      "notes": "Its installer has no return to stock: reverted to stock V15 with the FM-1 Open Workbench."
+      "notes": "Its installer has no return to stock: reverted to stock V15 with the FM-1 Open Workbench.",
+      "supersededBy": "103"
     },
     {
       "id": "fm1va",
@@ -379,7 +380,8 @@
       "checks": "menus/presets format corrupted.  Similar to V16/V15 revert issue.",
       "notes": "Does not update correctly from V16.\nUpdate from V15 is fine.",
       "method": "manual",
-      "stock": "V16"
+      "stock": "V16",
+      "supersededBy": "103"
     },
     {
       "id": "fmini-1",
