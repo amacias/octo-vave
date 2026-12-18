@@ -1,6 +1,6 @@
 {
  "schema_version": 1,
- "generated_at": "2026-12-17T13:31:17Z",
+ "generated_at": "2026-12-18T13:03:43Z",
  "catalog": [
   {
    "id": "official",
@@ -1443,9 +1443,9 @@
    "url": "https://github.com/isod89/sloop-fm1",
    "desc": "Live four-track groovebox by 3dSam: three synths plus a drum machine, 37 drum kits, punch-in FX, layer system, song mode, web editor",
    "license": "GPL-3.0",
-   "stars": 1035,
-   "downloads": 32471,
-   "score": 17.331,
+   "stars": 1036,
+   "downloads": 33148,
+   "score": 17.353,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1463,8 +1463,8 @@
    "desc": "Multi-engine synth firmware by Leo Kuroshita (Hügelton Instruments)",
    "license": "GPL-3.0",
    "stars": 849,
-   "downloads": 19678,
-   "score": 16.633,
+   "downloads": 20229,
+   "score": 16.66,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1482,8 +1482,8 @@
    "desc": "Felucca derivative that went its own way: ten engines, eight patterns per track, STUDIO workspaces, four-channel USB audio input, TR-808 kit",
    "license": "GPL-3.0",
    "stars": 244,
-   "downloads": 38496,
-   "score": 16.06,
+   "downloads": 38869,
+   "score": 16.069,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1500,9 +1500,9 @@
    "url": "https://github.com/illuminus5/skiff",
    "desc": "Six-track groovebox with fourteen synth and drum engines, 143 factory sounds, a 64-step sequencer with chords, ratchets, trig conditions and parameter locks…",
    "license": "GPL-3.0",
-   "stars": 255,
-   "downloads": 19828,
-   "score": 15.44,
+   "stars": 256,
+   "downloads": 19997,
+   "score": 15.452,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1520,8 +1520,8 @@
    "desc": "ReBirth-style groovebox by Charles Vestal: TR-909, TR-808, two TB-303s with TB-3PO acid generators and a breakbeat slicer, each with its own sequencer",
    "license": "GPL-3.0",
    "stars": 282,
-   "downloads": 17599,
-   "score": 15.421,
+   "downloads": 18016,
+   "score": 15.445,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1539,8 +1539,8 @@
    "desc": "Orchid-style chord instrument: one hand plays roots, the other shapes chords, with voicings, key modes, bass and a looper",
    "license": "GPL-3.0",
    "stars": 123,
-   "downloads": 19917,
-   "score": 14.72,
+   "downloads": 20032,
+   "score": 14.725,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1557,15 +1557,15 @@
    "url": "https://github.com/charlesvestal/fm1-loom",
    "desc": "OP-XY-inspired groovebox by Charles Vestal: eight colour-coded tracks, 85 factory presets, a 64-step sequencer with step tricks and parameter locks, weave…",
    "license": "MPL-2.0",
-   "stars": 159,
-   "downloads": 13138,
-   "score": 14.559,
+   "stars": 160,
+   "downloads": 13328,
+   "score": 14.579,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
    "latest": {
-    "version": "v0.37",
-    "date": "2026-12-15"
+    "version": "v0.38",
+    "date": "2026-12-17"
    },
    "rank": 7
   },
@@ -1576,9 +1576,9 @@
    "url": "https://github.com/charlesvestal/fm1-amb",
    "desc": "Generative ambient machine inspired by Music for Airports that plays itself from power-on: tape loops of unequal length, gliding bass, Euclidean percussion",
    "license": "MPL-2.0",
-   "stars": 173,
-   "downloads": 8096,
-   "score": 14.158,
+   "stars": 174,
+   "downloads": 8223,
+   "score": 14.18,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1596,8 +1596,8 @@
    "desc": "Joakim Eriksson's one-install firmware: synths are modules in flash slots that you pick from the HOME screen and deploy over USB MIDI, with a browser console…",
    "license": "GPL-3.0",
    "stars": 87,
-   "downloads": 11506,
-   "score": 13.828,
+   "downloads": 11872,
+   "score": 13.859,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1614,9 +1614,9 @@
    "url": "https://github.com/zvenson/obervave",
    "desc": "Single eight-voice analog-style polysynth after the classic American poly synths of 1979-84, with hard sync, cross-modulation, SEM-style filter morph…",
    "license": "GPL-3.0",
-   "stars": 83,
-   "downloads": 10452,
-   "score": 13.685,
+   "stars": 84,
+   "downloads": 10576,
+   "score": 13.709,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1634,8 +1634,8 @@
    "desc": "Experimental synthesizer firmware that grew out of SLOOP, with per-voice ENV2/ENV3 and LFO2/LFO3 modulation",
    "license": "GPL-3.0",
    "stars": 102,
-   "downloads": 8120,
-   "score": 13.637,
+   "downloads": 8293,
+   "score": 13.658,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1653,8 +1653,8 @@
    "desc": "Dungeon synth firmware by Jason Persinger: cathedral reverb, worn-tape effect, hurdy-gurdy engine with drones, dark ambient presets and an old-RPG screen",
    "license": "GPL-3.0",
    "stars": 103,
-   "downloads": 8040,
-   "score": 13.637,
+   "downloads": 8211,
+   "score": 13.658,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1671,9 +1671,9 @@
    "url": "https://github.com/DeadActive/hortator",
    "desc": "Eight-track drum machine by DEADACTIVE with 808, 909 and Plaits drum models, samples, Mutable Instruments Grids, a pumping compressor and resonators",
    "license": "GPL-3.0",
-   "stars": 83,
-   "downloads": 6987,
-   "score": 13.283,
+   "stars": 84,
+   "downloads": 7128,
+   "score": 13.315,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1691,8 +1691,8 @@
    "desc": "Minimoog Model D emulation by Guilherme Ruppert with effects, arpeggiator and sequencer",
    "license": "GPL-3.0",
    "stars": 68,
-   "downloads": 7275,
-   "score": 13.126,
+   "downloads": 7502,
+   "score": 13.157,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1710,8 +1710,8 @@
    "desc": "SLOOP-based groovebox with OP-1-inspired screens, sample tools and an event tape for moving what the four tracks play",
    "license": "GPL-3.0",
    "stars": 46,
-   "downloads": 10533,
-   "score": 13.113,
+   "downloads": 10703,
+   "score": 13.129,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1729,8 +1729,8 @@
    "desc": "Omnichord-style chord harp by Charles Vestal: strum the white keys, pick chords on the black ones, with rhythm patterns and auto bass",
    "license": "GPL-3.0",
    "stars": 91,
-   "downloads": 4806,
-   "score": 13.0,
+   "downloads": 4882,
+   "score": 13.015,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1747,9 +1747,9 @@
    "url": "https://github.com/jakehandy/h1",
    "desc": "handy-1 (h1) is a fun, vibrant firmware for the M-VAVE FM-1",
    "license": "MIT",
-   "stars": 66,
-   "downloads": 4575,
-   "score": 12.633,
+   "stars": 68,
+   "downloads": 4751,
+   "score": 12.7,
    "curated": false,
    "origin": "GitHub search",
    "live": true,
@@ -1767,8 +1767,8 @@
    "desc": "Dark ambient, dungeon synth and deathdream firmware: four tracks, seven sound sources, long dark effects, a 64-step sequencer and one-key chords",
    "license": "GPL-3.0",
    "stars": 75,
-   "downloads": 3909,
-   "score": 12.602,
+   "downloads": 3963,
+   "score": 12.616,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1786,14 +1786,14 @@
    "desc": "Modular firmware platform derived from SLOOP: a firmware builder lets you pick which engines, kits and effects fit in flash",
    "license": "GPL-3.0",
    "stars": 45,
-   "downloads": 5530,
-   "score": 12.447,
+   "downloads": 5662,
+   "score": 12.47,
    "curated": false,
    "origin": "awesome-fm-1",
    "live": true,
    "latest": {
-    "version": "v0.6.1",
-    "date": "2026-12-16"
+    "version": "v0.6.2",
+    "date": "2026-12-17"
    },
    "rank": 19
   },
@@ -1804,9 +1804,9 @@
    "url": "https://github.com/Quixotic7/RemoteFM1",
    "desc": "Firmware that sends the keys, buttons and encoders to a computer as MIDI and draws the computer's screen output on the FM-1, so an emulator-built firmware can…",
    "license": "GPL-3.0",
-   "stars": 77,
-   "downloads": 3182,
-   "score": 12.422,
+   "stars": 79,
+   "downloads": 3228,
+   "score": 12.462,
    "curated": false,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1823,9 +1823,9 @@
    "url": "https://github.com/kidbee85-beep/mutable-dreams",
    "desc": "Six-track generative instrument by Kid Bunka / Christoph Link: twelve engines, editable Biomes, user banks, shared effects and a browser instrument and live…",
    "license": "GPL-3.0",
-   "stars": 53,
-   "downloads": 4439,
-   "score": 12.387,
+   "stars": 54,
+   "downloads": 4527,
+   "score": 12.425,
    "curated": false,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1842,9 +1842,9 @@
    "url": "https://github.com/Rastapopolix/tessera",
    "desc": "Generative firmware, formerly Melodee (Tess): 13 generators, song forms and modulation on four tracks",
    "license": "GPL-3.0",
-   "stars": 45,
-   "downloads": 5055,
-   "score": 12.357,
+   "stars": 46,
+   "downloads": 5144,
+   "score": 12.396,
    "curated": false,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1862,8 +1862,8 @@
    "desc": "Generative dub techno machine that plays itself from power-on: chord stabs into a tape echo, FM pings, sub bass, kick, shaker and hat on an eight-bar…",
    "license": "GPL-3.0",
    "stars": 53,
-   "downloads": 4023,
-   "score": 12.289,
+   "downloads": 4102,
+   "score": 12.308,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1881,8 +1881,8 @@
    "desc": "Chord instrument inspired by the Telepathic Instruments Orchid: every note becomes a chord with a bass underneath, while a pixel flower grows on screen",
    "license": "GPL-3.0",
    "stars": 44,
-   "downloads": 4592,
-   "score": 12.239,
+   "downloads": 4682,
+   "score": 12.258,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1900,8 +1900,8 @@
    "desc": "Eight-track groovebox for sound design where synth, struck and drum tracks trigger, excite and modulate one another, with thirteen synth engines, a graph…",
    "license": "GPL-3.0",
    "stars": 40,
-   "downloads": 4802,
-   "score": 12.191,
+   "downloads": 4884,
+   "score": 12.207,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1919,8 +1919,8 @@
    "desc": "SLOOP fork that replaces its engines with a single six-operator DX7 engine ported from Dexed, every voice parameter editable on the device, room for 256 voices…",
    "license": "GPL-3.0",
    "stars": 30,
-   "downloads": 5971,
-   "score": 12.129,
+   "downloads": 6040,
+   "score": 12.14,
    "curated": false,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1938,8 +1938,8 @@
    "desc": "Felucca fork adding superwave analog, a modulation matrix, latched drones, ratchets and synthesized drum kits",
    "license": "GPL-3.0",
    "stars": 42,
-   "downloads": 4179,
-   "score": 12.099,
+   "downloads": 4223,
+   "score": 12.11,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1957,8 +1957,8 @@
    "desc": "Physically modelled electric piano, vibraphone and marimba with no samples, plus effects, arpeggiator, sequencer, scales and a web emulator",
    "license": "GPL-3.0",
    "stars": 22,
-   "downloads": 7362,
-   "score": 12.04,
+   "downloads": 7472,
+   "score": 12.055,
    "curated": true,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1975,9 +1975,9 @@
    "url": "https://github.com/InigoHernandez/mono2k",
    "desc": "Monomachine-style firmware: six mono machines, a 64-step sequencer with parameter locks, trig conditions and ratchets, a lofi bus and a 1-bit screen",
    "license": "GPL-3.0",
-   "stars": 46,
-   "downloads": 2945,
-   "score": 11.838,
+   "stars": 47,
+   "downloads": 2985,
+   "score": 11.873,
    "curated": false,
    "origin": "awesome-fm-1",
    "live": true,
@@ -1995,8 +1995,8 @@
    "desc": "Ambient drone firmware: latched drones with shimmer reverb and freeze, GLINT FM bells with arpeggiator and 32-step sequencer, and a bass line",
    "license": "MPL-2.0",
    "stars": 30,
-   "downloads": 3948,
-   "score": 11.715,
+   "downloads": 4017,
+   "score": 11.733,
    "curated": false,
    "origin": "awesome-fm-1",
    "live": true,
@@ -2008,18 +2008,18 @@
   }
  ],
  "discovery": {
-  "checked": "2026-12-17T13:31:13",
+  "checked": "2026-12-18T13:03:39",
   "notes": [],
   "stats": {
-   "scanned": 340,
+   "scanned": 342,
    "skipped": 0,
    "top": 27,
    "topSkipped": 0,
-   "wider": 313,
+   "wider": 315,
    "widerSkipped": 0,
-   "requests": 453,
+   "requests": 456,
    "notModified": 0,
-   "candidates": 374
+   "candidates": 377
   },
   "source": "https://github.com/cicloid/awesome-fm-1",
   "fallback": null
@@ -2582,7 +2582,7 @@
    "result": "clean",
    "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_100; the package header says FM-1_10001400); notes on ch 2 sounded on the FM-1's USB audio (bright, percussive), ch 3 faint, ch 1 and 10 silent; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
    "notes": "MIDI port 'LOOM-8 FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-   "supersededBy": "v0.37"
+   "supersededBy": "v0.38"
   },
   {
    "id": "loom-8",
@@ -2600,7 +2600,7 @@
    "notes": "",
    "method": "manual",
    "stock": "V16",
-   "supersededBy": "v0.37"
+   "supersededBy": "v0.38"
   },
   {
    "id": "melodee",
@@ -3000,7 +3000,7 @@
   }
  ],
  "releases": {
-  "checked": "2026-12-17T13:31:13",
+  "checked": "2026-12-18T13:03:39",
   "sources": {
    "official": {
     "releases": [
@@ -3038,7 +3038,7 @@
         "name": "FM1-Open-V14-Workbench.html",
         "size": 2543243,
         "url": "https://github.com/m-vave/fm1_open/releases/download/V14/FM1-Open-V14-Workbench.html",
-        "downloads": 1989
+        "downloads": 2009
        }
       ],
       "sha256sums": "https://github.com/m-vave/fm1_open/releases/download/V14/SHA256SUMS-V14",
@@ -3064,7 +3064,7 @@
     ],
     "error": null,
     "stats": {
-     "stars": 456,
+     "stars": 459,
      "license": "NOASSERTION",
      "pushed": "2026-12-16",
      "releases": 2,
@@ -3084,7 +3084,7 @@
         "name": "felucca-1.8.5.fwsc",
         "size": 612216,
         "url": "https://github.com/hugelton/Felucca/releases/download/v1.8.5/felucca-1.8.5.fwsc",
-        "downloads": 4480
+        "downloads": 4950
        }
       ],
       "sha256sums": null,
@@ -3101,7 +3101,7 @@
         "name": "felucca-1.8.4.fwsc",
         "size": 610286,
         "url": "https://github.com/hugelton/Felucca/releases/download/v1.8.4/felucca-1.8.4.fwsc",
-        "downloads": 8759
+        "downloads": 8830
        }
       ],
       "sha256sums": null,
@@ -3118,7 +3118,7 @@
         "name": "felucca-1.8.3.fwsc",
         "size": 610286,
         "url": "https://github.com/hugelton/Felucca/releases/download/v1.8.3/felucca-1.8.3.fwsc",
-        "downloads": 823
+        "downloads": 824
        }
       ],
       "sha256sums": null,
@@ -3135,7 +3135,7 @@
         "name": "felucca-1.8.2.fwsc",
         "size": 610286,
         "url": "https://github.com/hugelton/Felucca/releases/download/v1.8.2/felucca-1.8.2.fwsc",
-        "downloads": 1519
+        "downloads": 1523
        }
       ],
       "sha256sums": null,
@@ -3152,7 +3152,7 @@
         "name": "felucca-1.7.0.fwsc",
         "size": 610286,
         "url": "https://github.com/hugelton/Felucca/releases/download/v1.7.0/felucca-1.7.0.fwsc",
-        "downloads": 831
+        "downloads": 835
        }
       ],
       "sha256sums": null,
@@ -3182,7 +3182,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-11",
      "releases": 24,
-     "downloads": 19678
+     "downloads": 20229
     }
    },
    "sloop": {
@@ -3198,13 +3198,13 @@
         "name": "sloop-2.8.5.fwsc",
         "size": 610076,
         "url": "https://github.com/isod89/sloop-fm1/releases/download/v2.8.5/sloop-2.8.5.fwsc",
-        "downloads": 20903
+        "downloads": 21574
        },
        {
         "name": "sloop-editor-2.8.5.html",
         "size": 966079,
         "url": "https://github.com/isod89/sloop-fm1/releases/download/v2.8.5/sloop-editor-2.8.5.html",
-        "downloads": 845
+        "downloads": 858
        }
       ],
       "sha256sums": null,
@@ -3221,7 +3221,7 @@
         "name": "sloop-2.8.4.fwsc",
         "size": 610052,
         "url": "https://github.com/isod89/sloop-fm1/releases/download/v2.8.4/sloop-2.8.4.fwsc",
-        "downloads": 1347
+        "downloads": 1349
        },
        {
         "name": "sloop-editor-2.8.4.html",
@@ -3244,7 +3244,7 @@
         "name": "sloop-2.8.3.fwsc",
         "size": 610052,
         "url": "https://github.com/isod89/sloop-fm1/releases/download/v2.8.3/sloop-2.8.3.fwsc",
-        "downloads": 1333
+        "downloads": 1334
        },
        {
         "name": "sloop-editor-2.8.3.html",
@@ -3267,7 +3267,7 @@
         "name": "sloop-2.8.1.fwsc",
         "size": 610035,
         "url": "https://github.com/isod89/sloop-fm1/releases/download/v2.8.1/sloop-2.8.1.fwsc",
-        "downloads": 1432
+        "downloads": 1434
        },
        {
         "name": "sloop-editor-2.8.1.html",
@@ -3290,7 +3290,7 @@
         "name": "sloop-2.8.fwsc",
         "size": 610035,
         "url": "https://github.com/isod89/sloop-fm1/releases/download/v2.8/sloop-2.8.fwsc",
-        "downloads": 1090
+        "downloads": 1091
        },
        {
         "name": "sloop-editor-2.8.html",
@@ -3328,11 +3328,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 1035,
+     "stars": 1036,
      "license": "GPL-3.0",
      "pushed": "2026-11-04",
      "releases": 16,
-     "downloads": 32471
+     "downloads": 33148
     }
    },
    "x0x": {
@@ -3348,7 +3348,7 @@
         "name": "x0x-1.3.1.fwsc",
         "size": 609682,
         "url": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.3.1/x0x-1.3.1.fwsc",
-        "downloads": 11749
+        "downloads": 12155
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.3.1/SHA256SUMS",
@@ -3365,7 +3365,7 @@
         "name": "x0x-1.3.fwsc",
         "size": 609682,
         "url": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.3/x0x-1.3.fwsc",
-        "downloads": 1987
+        "downloads": 1989
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.3/SHA256SUMS",
@@ -3382,7 +3382,7 @@
         "name": "x0x-1.2.2.fwsc",
         "size": 609682,
         "url": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.2.2/x0x-1.2.2.fwsc",
-        "downloads": 780
+        "downloads": 782
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.2.2/SHA256SUMS",
@@ -3399,7 +3399,7 @@
         "name": "x0x-1.2.1.fwsc",
         "size": 609682,
         "url": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.2.1/x0x-1.2.1.fwsc",
-        "downloads": 300
+        "downloads": 301
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.2.1/SHA256SUMS",
@@ -3416,7 +3416,7 @@
         "name": "x0x-1.2.0.fwsc",
         "size": 609684,
         "url": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.2.0/x0x-1.2.0.fwsc",
-        "downloads": 217
+        "downloads": 219
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.2.0/SHA256SUMS",
@@ -3433,7 +3433,7 @@
         "name": "x0x-1.1.0.fwsc",
         "size": 609684,
         "url": "https://github.com/charlesvestal/fm1-x0x/releases/download/v1.1.0/x0x-1.1.0.fwsc",
-        "downloads": 1246
+        "downloads": 1248
        }
       ],
       "sha256sums": null,
@@ -3446,7 +3446,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-12",
      "releases": 29,
-     "downloads": 17599
+     "downloads": 18016
     }
    },
    "melodee": {
@@ -3468,7 +3468,7 @@
         "name": "melodee-2.0.0-beta.1.fwsc",
         "size": 650260,
         "url": "https://github.com/keremimo/melodee/releases/download/v2.0.0-beta.1/melodee-2.0.0-beta.1.fwsc",
-        "downloads": 165
+        "downloads": 168
        }
       ],
       "sha256sums": "https://github.com/keremimo/melodee/releases/download/v2.0.0-beta.1/SHA256SUMS",
@@ -3491,7 +3491,7 @@
         "name": "melodee-1.6.1.fwsc",
         "size": 668948,
         "url": "https://github.com/keremimo/melodee/releases/download/v1.6.1/melodee-1.6.1.fwsc",
-        "downloads": 13290
+        "downloads": 13652
        }
       ],
       "sha256sums": "https://github.com/keremimo/melodee/releases/download/v1.6.1/SHA256SUMS",
@@ -3537,7 +3537,7 @@
         "name": "melodee-1.6.0-rc.8.fwsc",
         "size": 668692,
         "url": "https://github.com/keremimo/melodee/releases/download/v1.6.0-rc.8/melodee-1.6.0-rc.8.fwsc",
-        "downloads": 1341
+        "downloads": 1342
        }
       ],
       "sha256sums": "https://github.com/keremimo/melodee/releases/download/v1.6.0-rc.8/SHA256SUMS",
@@ -3596,7 +3596,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-08",
      "releases": 42,
-     "downloads": 38496
+     "downloads": 38869
     }
    },
    "choralroot": {
@@ -3612,7 +3612,7 @@
         "name": "choralroot-0.47.fwsc",
         "size": 676628,
         "url": "https://github.com/Quixotic7/ChoralRootFM1/releases/download/v0.47/choralroot-0.47.fwsc",
-        "downloads": 788
+        "downloads": 869
        }
       ],
       "sha256sums": "https://github.com/Quixotic7/ChoralRootFM1/releases/download/v0.47/SHA256SUMS",
@@ -3629,7 +3629,7 @@
         "name": "choralroot-0.46.fwsc",
         "size": 676628,
         "url": "https://github.com/Quixotic7/ChoralRootFM1/releases/download/v0.46/choralroot-0.46.fwsc",
-        "downloads": 4541
+        "downloads": 4542
        }
       ],
       "sha256sums": "https://github.com/Quixotic7/ChoralRootFM1/releases/download/v0.46/SHA256SUMS",
@@ -3676,7 +3676,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-15",
      "releases": 78,
-     "downloads": 19917
+     "downloads": 20032
     }
    },
    "fomni": {
@@ -3692,7 +3692,7 @@
         "name": "omni-0.5.1.fwsc",
         "size": 609659,
         "url": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.5.1/omni-0.5.1.fwsc",
-        "downloads": 2016
+        "downloads": 2089
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.5.1/SHA256SUMS",
@@ -3709,7 +3709,7 @@
         "name": "omni-0.5.fwsc",
         "size": 609659,
         "url": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.5/omni-0.5.fwsc",
-        "downloads": 608
+        "downloads": 609
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.5/SHA256SUMS",
@@ -3743,7 +3743,7 @@
         "name": "omni-0.4.fwsc",
         "size": 609661,
         "url": "https://github.com/charlesvestal/fm1-fomni/releases/download/v0.4/omni-0.4.fwsc",
-        "downloads": 1063
+        "downloads": 1065
        }
       ],
       "sha256sums": null,
@@ -3790,7 +3790,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-11-29",
      "releases": 9,
-     "downloads": 4806
+     "downloads": 4882
     }
    },
    "ghoulbox": {
@@ -3806,13 +3806,13 @@
         "name": "ghoulbox-2.4.1.fwsc",
         "size": 610086,
         "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/releases/download/ghoulbox-v2.4.1/ghoulbox-2.4.1.fwsc",
-        "downloads": 5336
+        "downloads": 5506
        },
        {
         "name": "GHOULBOX-User-Guide-2.4.1.pdf",
         "size": 1094027,
         "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/releases/download/ghoulbox-v2.4.1/GHOULBOX-User-Guide-2.4.1.pdf",
-        "downloads": 114
+        "downloads": 122
        }
       ],
       "sha256sums": null,
@@ -3829,7 +3829,7 @@
         "name": "ghoulbox-2.4.fwsc",
         "size": 610086,
         "url": "https://github.com/jasonpersinger/ghoulbox-fm1-dungeon-synth/releases/download/ghoulbox-v2.4/ghoulbox-2.4.fwsc",
-        "downloads": 1330
+        "downloads": 1331
        },
        {
         "name": "GHOULBOX-User-Guide-2.4.pdf",
@@ -3934,7 +3934,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-13",
      "releases": 13,
-     "downloads": 8040
+     "downloads": 8211
     }
    },
    "amb1": {
@@ -3950,7 +3950,7 @@
         "name": "amb-1.3.3.fwsc",
         "size": 616816,
         "url": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3.3/amb-1.3.3.fwsc",
-        "downloads": 3992
+        "downloads": 4112
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3.3/SHA256SUMS",
@@ -3967,7 +3967,7 @@
         "name": "amb-1.3.2.fwsc",
         "size": 614938,
         "url": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3.2/amb-1.3.2.fwsc",
-        "downloads": 2317
+        "downloads": 2322
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3.2/SHA256SUMS",
@@ -4001,7 +4001,7 @@
         "name": "amb-1.3.fwsc",
         "size": 610108,
         "url": "https://github.com/charlesvestal/fm1-amb/releases/download/v1.3/amb-1.3.fwsc",
-        "downloads": 1132
+        "downloads": 1134
        }
       ],
       "sha256sums": null,
@@ -4044,11 +4044,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 173,
+     "stars": 174,
      "license": "MPL-2.0",
      "pushed": "2026-11-29",
      "releases": 7,
-     "downloads": 8096
+     "downloads": 8223
     }
    },
    "jangada": {
@@ -4064,7 +4064,7 @@
         "name": "jangada-1.0.1.fwsc",
         "size": 610133,
         "url": "https://github.com/zednaked/jangada/releases/download/v1.0.1/jangada-1.0.1.fwsc",
-        "downloads": 3004
+        "downloads": 3047
        }
       ],
       "sha256sums": null,
@@ -4121,7 +4121,7 @@
         "name": "jangada-0.9.8.fwsc",
         "size": 610133,
         "url": "https://github.com/zednaked/jangada/releases/download/v0.9.8/jangada-0.9.8.fwsc",
-        "downloads": 227
+        "downloads": 228
        }
       ],
       "sha256sums": null,
@@ -4174,7 +4174,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-11-01",
      "releases": 23,
-     "downloads": 4179
+     "downloads": 4223
     }
    },
    "skiff": {
@@ -4190,7 +4190,7 @@
         "name": "skiff-2.8.fwsc",
         "size": 610471,
         "url": "https://github.com/illuminus5/skiff/releases/download/v2.8/skiff-2.8.fwsc",
-        "downloads": 1229
+        "downloads": 1359
        }
       ],
       "sha256sums": null,
@@ -4207,7 +4207,7 @@
         "name": "skiff-2.7.2.fwsc",
         "size": 610429,
         "url": "https://github.com/illuminus5/skiff/releases/download/v2.7.2/skiff-2.7.2.fwsc",
-        "downloads": 6720
+        "downloads": 6722
        }
       ],
       "sha256sums": null,
@@ -4275,7 +4275,7 @@
         "name": "skiff-2.5.1.fwsc",
         "size": 610429,
         "url": "https://github.com/illuminus5/skiff/releases/download/v2.5.1/skiff-2.5.1.fwsc",
-        "downloads": 579
+        "downloads": 580
        }
       ],
       "sha256sums": null,
@@ -4284,11 +4284,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 255,
+     "stars": 256,
      "license": "GPL-3.0",
      "pushed": "2026-12-12",
      "releases": 23,
-     "downloads": 19828
+     "downloads": 19997
     }
    },
    "hortator": {
@@ -4304,7 +4304,7 @@
         "name": "hortator-1.0.1.fwsc",
         "size": 609649,
         "url": "https://github.com/DeadActive/hortator/releases/download/drum-v1.0.1/hortator-1.0.1.fwsc",
-        "downloads": 3405
+        "downloads": 3533
        }
       ],
       "sha256sums": null,
@@ -4338,7 +4338,7 @@
         "name": "hortator-0.26.0.fwsc",
         "size": 609649,
         "url": "https://github.com/DeadActive/hortator/releases/download/drum-v0.26.0/hortator-0.26.0.fwsc",
-        "downloads": 324
+        "downloads": 325
        }
       ],
       "sha256sums": null,
@@ -4398,11 +4398,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 83,
+     "stars": 84,
      "license": "GPL-3.0",
      "pushed": "2026-11-11",
      "releases": 13,
-     "downloads": 6987
+     "downloads": 7128
     }
    },
    "fm1va": {
@@ -4543,7 +4543,7 @@
         "name": "obervave-4.0.fwsc",
         "size": 612280,
         "url": "https://github.com/zvenson/obervave/releases/download/v4.0/obervave-4.0.fwsc",
-        "downloads": 362
+        "downloads": 439
        }
       ],
       "sha256sums": "https://github.com/zvenson/obervave/releases/download/v4.0/SHA256SUMS",
@@ -4637,15 +4637,38 @@
     ],
     "error": null,
     "stats": {
-     "stars": 83,
+     "stars": 84,
      "license": "GPL-3.0",
      "pushed": "2026-12-13",
      "releases": 20,
-     "downloads": 10452
+     "downloads": 10576
     }
    },
    "loom-8": {
     "releases": [
+     {
+      "version": "v0.38",
+      "title": "LOOM-8 0.38",
+      "date": "2026-12-17",
+      "prerelease": false,
+      "url": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.38",
+      "assets": [
+       {
+        "name": "loom-0.38.fwsc",
+        "size": 723476,
+        "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.38/loom-0.38.fwsc",
+        "downloads": 67
+       },
+       {
+        "name": "loom-card-0.38.fwsc",
+        "size": 739860,
+        "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.38/loom-card-0.38.fwsc",
+        "downloads": 18
+       }
+      ],
+      "sha256sums": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.38/SHA256SUMS",
+      "sha256files": {}
+     },
      {
       "version": "v0.37",
       "title": "LOOM-8 0.37",
@@ -4657,13 +4680,13 @@
         "name": "loom-0.37.fwsc",
         "size": 723476,
         "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.37/loom-0.37.fwsc",
-        "downloads": 433
+        "downloads": 525
        },
        {
         "name": "loom-card-0.37.fwsc",
         "size": 739860,
         "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.37/loom-card-0.37.fwsc",
-        "downloads": 36
+        "downloads": 38
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.37/SHA256SUMS",
@@ -4680,7 +4703,7 @@
         "name": "loom-0.36.fwsc",
         "size": 723220,
         "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.36/loom-0.36.fwsc",
-        "downloads": 618
+        "downloads": 620
        },
        {
         "name": "loom-card-0.36.fwsc",
@@ -4732,7 +4755,7 @@
         "name": "loom-card-0.34.fwsc",
         "size": 735508,
         "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.34/loom-card-0.34.fwsc",
-        "downloads": 27
+        "downloads": 28
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.34/SHA256SUMS",
@@ -4749,49 +4772,26 @@
         "name": "loom-0.33.fwsc",
         "size": 723220,
         "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.33/loom-0.33.fwsc",
-        "downloads": 10
+        "downloads": 11
        },
        {
         "name": "loom-card-0.33.fwsc",
         "size": 735508,
         "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.33/loom-card-0.33.fwsc",
-        "downloads": 8
+        "downloads": 9
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.33/SHA256SUMS",
-      "sha256files": {}
-     },
-     {
-      "version": "v0.31",
-      "title": "LOOM-8 0.31",
-      "date": "2026-12-12",
-      "prerelease": false,
-      "url": "https://github.com/charlesvestal/fm1-loom/releases/tag/v0.31",
-      "assets": [
-       {
-        "name": "loom-0.31.fwsc",
-        "size": 723220,
-        "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.31/loom-0.31.fwsc",
-        "downloads": 27
-       },
-       {
-        "name": "loom-card-0.31.fwsc",
-        "size": 735508,
-        "url": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.31/loom-card-0.31.fwsc",
-        "downloads": 11
-       }
-      ],
-      "sha256sums": "https://github.com/charlesvestal/fm1-loom/releases/download/v0.31/SHA256SUMS",
       "sha256files": {}
      }
     ],
     "error": null,
     "stats": {
-     "stars": 159,
+     "stars": 160,
      "license": "MPL-2.0",
      "pushed": "2026-12-17",
-     "releases": 51,
-     "downloads": 13138
+     "releases": 52,
+     "downloads": 13328
     }
    },
    "clipper": {
@@ -4807,7 +4807,7 @@
         "name": "clipper-1.3.1.fwsc",
         "size": 610105,
         "url": "https://github.com/isod89/clipper-fm1/releases/download/v1.3.1/clipper-1.3.1.fwsc",
-        "downloads": 6881
+        "downloads": 7050
        }
       ],
       "sha256sums": null,
@@ -4824,7 +4824,7 @@
         "name": "clipper-1.3.fwsc",
         "size": 610072,
         "url": "https://github.com/isod89/clipper-fm1/releases/download/v1.3/clipper-1.3.fwsc",
-        "downloads": 300
+        "downloads": 302
        }
       ],
       "sha256sums": null,
@@ -4858,7 +4858,7 @@
         "name": "clipper-1.1-experimental.fwsc",
         "size": 610055,
         "url": "https://github.com/isod89/clipper-fm1/releases/download/v1.1-experimental/clipper-1.1-experimental.fwsc",
-        "downloads": 552
+        "downloads": 554
        }
       ],
       "sha256sums": null,
@@ -4888,7 +4888,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-11-04",
      "releases": 5,
-     "downloads": 8120
+     "downloads": 8293
     }
    },
    "orbit": {
@@ -4904,7 +4904,7 @@
         "name": "orbit-ble.fwsc",
         "size": 610032,
         "url": "https://github.com/dspaudio/orbit/releases/download/v1.0.1B/orbit-ble.fwsc",
-        "downloads": 511
+        "downloads": 518
        }
       ],
       "sha256sums": "https://github.com/dspaudio/orbit/releases/download/v1.0.1B/SHA256SUMS",
@@ -4938,7 +4938,7 @@
         "name": "orbit.fwsc",
         "size": 610032,
         "url": "https://github.com/dspaudio/orbit/releases/download/v1.0.0/orbit.fwsc",
-        "downloads": 8309
+        "downloads": 8472
        }
       ],
       "sha256sums": "https://github.com/dspaudio/orbit/releases/download/v1.0.0/SHA256SUMS",
@@ -5002,7 +5002,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-11-04",
      "releases": 15,
-     "downloads": 10533
+     "downloads": 10703
     }
    },
    "polly": {
@@ -5018,7 +5018,7 @@
         "name": "polly-0.6.5.fwsc",
         "size": 662036,
         "url": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6.5/polly-0.6.5.fwsc",
-        "downloads": 685
+        "downloads": 714
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6.5/SHA256SUMS",
@@ -5035,7 +5035,7 @@
         "name": "polly-0.6.4.fwsc",
         "size": 661268,
         "url": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6.4/polly-0.6.4.fwsc",
-        "downloads": 712
+        "downloads": 719
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6.4/SHA256SUMS",
@@ -5103,7 +5103,7 @@
         "name": "polly-0.6.fwsc",
         "size": 611496,
         "url": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6/polly-0.6.fwsc",
-        "downloads": 131
+        "downloads": 132
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-polly/releases/download/v0.6/SHA256SUMS",
@@ -5116,7 +5116,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-11-29",
      "releases": 14,
-     "downloads": 3225
+     "downloads": 3262
     }
    },
    "dub-1": {
@@ -5132,7 +5132,7 @@
         "name": "dub-1.6.2.fwsc",
         "size": 609975,
         "url": "https://github.com/sbegueria/fm1-dub/releases/download/v1.6.2/dub-1.6.2.fwsc",
-        "downloads": 760
+        "downloads": 834
        }
       ],
       "sha256sums": null,
@@ -5149,7 +5149,7 @@
         "name": "dub-1.6.1.fwsc",
         "size": 609975,
         "url": "https://github.com/sbegueria/fm1-dub/releases/download/v1.6.1/dub-1.6.1.fwsc",
-        "downloads": 334
+        "downloads": 337
        }
       ],
       "sha256sums": null,
@@ -5183,7 +5183,7 @@
         "name": "dub-1.5.0.fwsc",
         "size": 609975,
         "url": "https://github.com/sbegueria/fm1-dub/releases/download/v1.5.0/dub-1.5.0.fwsc",
-        "downloads": 597
+        "downloads": 598
        }
       ],
       "sha256sums": null,
@@ -5217,7 +5217,7 @@
         "name": "dub-1.4.3.fwsc",
         "size": 609666,
         "url": "https://github.com/sbegueria/fm1-dub/releases/download/v1.4.3/dub-1.4.3.fwsc",
-        "downloads": 784
+        "downloads": 785
        }
       ],
       "sha256sums": null,
@@ -5230,7 +5230,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-09",
      "releases": 13,
-     "downloads": 4023
+     "downloads": 4102
     }
    },
    "coralflower": {
@@ -5246,7 +5246,7 @@
         "name": "coralflower-8.0.2.fwsc",
         "size": 610313,
         "url": "https://github.com/FicusFicusov/CoralFlower/releases/download/v8.0.2/coralflower-8.0.2.fwsc",
-        "downloads": 584
+        "downloads": 661
        }
       ],
       "sha256sums": "https://github.com/FicusFicusov/CoralFlower/releases/download/v8.0.2/SHA256SUMS",
@@ -5263,7 +5263,7 @@
         "name": "coralflower-8.0.1.fwsc",
         "size": 610313,
         "url": "https://github.com/FicusFicusov/CoralFlower/releases/download/v8.0.1/coralflower-8.0.1.fwsc",
-        "downloads": 572
+        "downloads": 573
        }
       ],
       "sha256sums": "https://github.com/FicusFicusov/CoralFlower/releases/download/v8.0.1/SHA256SUMS",
@@ -5297,7 +5297,7 @@
         "name": "coralflower-0.7.1.fwsc",
         "size": 610313,
         "url": "https://github.com/FicusFicusov/CoralFlower/releases/download/v0.7.1/coralflower-0.7.1.fwsc",
-        "downloads": 1342
+        "downloads": 1348
        }
       ],
       "sha256sums": "https://github.com/FicusFicusov/CoralFlower/releases/download/v0.7.1/SHA256SUMS",
@@ -5331,7 +5331,7 @@
         "name": "coralflower-0.6.1.fwsc",
         "size": 610313,
         "url": "https://github.com/FicusFicusov/CoralFlower/releases/download/v0.6.1/coralflower-0.6.1.fwsc",
-        "downloads": 299
+        "downloads": 300
        }
       ],
       "sha256sums": "https://github.com/FicusFicusov/CoralFlower/releases/download/v0.6.1/SHA256SUMS",
@@ -5344,7 +5344,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-12",
      "releases": 15,
-     "downloads": 4592
+     "downloads": 4682
     }
    },
    "ctl-1": {
@@ -5360,13 +5360,13 @@
         "name": "ctl-1.1.1.fwsc",
         "size": 616816,
         "url": "https://github.com/charlesvestal/fm1-ctl/releases/download/v1.1.1/ctl-1.1.1.fwsc",
-        "downloads": 721
+        "downloads": 752
        },
        {
         "name": "ctl-usb-1.1.1.fwsc",
         "size": 616816,
         "url": "https://github.com/charlesvestal/fm1-ctl/releases/download/v1.1.1/ctl-usb-1.1.1.fwsc",
-        "downloads": 103
+        "downloads": 106
        }
       ],
       "sha256sums": "https://github.com/charlesvestal/fm1-ctl/releases/download/v1.1.1/SHA256SUMS",
@@ -5406,7 +5406,7 @@
         "name": "ctl-1.0.3.fwsc",
         "size": 614938,
         "url": "https://github.com/charlesvestal/fm1-ctl/releases/download/v1.0.3/ctl-1.0.3.fwsc",
-        "downloads": 668
+        "downloads": 669
        },
        {
         "name": "ctl-usb-1.0.3.fwsc",
@@ -5475,7 +5475,7 @@
         "name": "ctl-1.0.fwsc",
         "size": 610108,
         "url": "https://github.com/charlesvestal/fm1-ctl/releases/download/v1.0/ctl-1.0.fwsc",
-        "downloads": 824
+        "downloads": 825
        },
        {
         "name": "ctl-usb-1.0.fwsc",
@@ -5494,7 +5494,7 @@
      "license": "MPL-2.0",
      "pushed": "2026-11-29",
      "releases": 9,
-     "downloads": 3334
+     "downloads": 3370
     }
    },
    "gr-mm": {
@@ -5510,7 +5510,7 @@
         "name": "grimm.fwsc",
         "size": 612555,
         "url": "https://github.com/GRiMMBIENT/grimm/releases/download/v3.0/grimm.fwsc",
-        "downloads": 1581
+        "downloads": 1632
        }
       ],
       "sha256sums": null,
@@ -5527,7 +5527,7 @@
         "name": "grimm.fwsc",
         "size": 610160,
         "url": "https://github.com/GRiMMBIENT/grimm/releases/download/v2.0.2/grimm.fwsc",
-        "downloads": 1128
+        "downloads": 1131
        }
       ],
       "sha256sums": null,
@@ -5591,7 +5591,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-11-30",
      "releases": 5,
-     "downloads": 3909
+     "downloads": 3963
     }
    },
    "fmini-1": {
@@ -5607,7 +5607,7 @@
         "name": "fmini-1-fm1-2.6.0.fwsc",
         "size": 610220,
         "url": "https://github.com/ruppert/fmini-1/releases/download/v2.6.0/fmini-1-fm1-2.6.0.fwsc",
-        "downloads": 5088
+        "downloads": 5252
        }
       ],
       "sha256sums": null,
@@ -5624,7 +5624,7 @@
         "name": "fmini-1-fm1-2.5.12.fwsc",
         "size": 610220,
         "url": "https://github.com/ruppert/fmini-1/releases/download/v2.5.12/fmini-1-fm1-2.5.12.fwsc",
-        "downloads": 224
+        "downloads": 226
        }
       ],
       "sha256sums": null,
@@ -5641,7 +5641,7 @@
         "name": "FMini-1-v2.5.0.fwsc",
         "size": 610220,
         "url": "https://github.com/ruppert/fmini-1/releases/download/v2.5.0/FMini-1-v2.5.0.fwsc",
-        "downloads": 152
+        "downloads": 156
        }
       ],
       "sha256sums": null,
@@ -5658,7 +5658,7 @@
         "name": "fmini-1-fm1-2.2.0.fwsc",
         "size": 610082,
         "url": "https://github.com/ruppert/fmini-1/releases/download/v2.2.0/fmini-1-fm1-2.2.0.fwsc",
-        "downloads": 144
+        "downloads": 146
        }
       ],
       "sha256sums": null,
@@ -5675,7 +5675,7 @@
         "name": "FMini-1-v2.1.0.fwsc",
         "size": 610082,
         "url": "https://github.com/ruppert/fmini-1/releases/download/v2.1.0/FMini-1-v2.1.0.fwsc",
-        "downloads": 59
+        "downloads": 61
        }
       ],
       "sha256sums": null,
@@ -5705,7 +5705,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-06",
      "releases": 9,
-     "downloads": 7275
+     "downloads": 7502
     }
    },
    "duell": {
@@ -5721,7 +5721,7 @@
         "name": "duell-1.5.6.fwsc",
         "size": 615007,
         "url": "https://github.com/oscillr/DUELL/releases/download/v1.5.6/duell-1.5.6.fwsc",
-        "downloads": 542
+        "downloads": 566
        }
       ],
       "sha256sums": "https://github.com/oscillr/DUELL/releases/download/v1.5.6/SHA256SUMS",
@@ -5738,7 +5738,7 @@
         "name": "duell-1.5.5.fwsc",
         "size": 615007,
         "url": "https://github.com/oscillr/DUELL/releases/download/v1.5.5/duell-1.5.5.fwsc",
-        "downloads": 20
+        "downloads": 21
        }
       ],
       "sha256sums": "https://github.com/oscillr/DUELL/releases/download/v1.5.5/SHA256SUMS",
@@ -5819,7 +5819,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-10",
      "releases": 21,
-     "downloads": 4220
+     "downloads": 4261
     }
    },
    "frodhes": {
@@ -5835,25 +5835,25 @@
         "name": "frodhes-0.9.20-c1.fwsc",
         "size": 612225,
         "url": "https://github.com/leonardoMirabal/frodhes/releases/download/v0.9.20/frodhes-0.9.20-c1.fwsc",
-        "downloads": 13
+        "downloads": 19
        },
        {
         "name": "frodhes-0.9.20.fwsc",
         "size": 612225,
         "url": "https://github.com/leonardoMirabal/frodhes/releases/download/v0.9.20/frodhes-0.9.20.fwsc",
-        "downloads": 9
+        "downloads": 19
        },
        {
         "name": "frodhes-c1.fwsc",
         "size": 612225,
         "url": "https://github.com/leonardoMirabal/frodhes/releases/download/v0.9.20/frodhes-c1.fwsc",
-        "downloads": 7
+        "downloads": 8
        },
        {
         "name": "frodhes.fwsc",
         "size": 612225,
         "url": "https://github.com/leonardoMirabal/frodhes/releases/download/v0.9.20/frodhes.fwsc",
-        "downloads": 25
+        "downloads": 49
        }
       ],
       "sha256sums": null,
@@ -6041,7 +6041,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-16",
      "releases": 22,
-     "downloads": 7362
+     "downloads": 7472
     }
    },
    "ravel": {
@@ -6057,7 +6057,7 @@
         "name": "Ravel-FM1.fwsc",
         "size": 609686,
         "url": "https://github.com/De-Pattern/Ravel_FM1/releases/download/v1.50.0/Ravel-FM1.fwsc",
-        "downloads": 189
+        "downloads": 254
        }
       ],
       "sha256sums": "https://github.com/De-Pattern/Ravel_FM1/releases/download/v1.50.0/SHA256SUMS.txt",
@@ -6155,7 +6155,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-14",
      "releases": 92,
-     "downloads": 4802
+     "downloads": 4884
     }
    },
    "shine-on": {
@@ -6171,7 +6171,7 @@
         "name": "shineon-3.5.2.fwsc",
         "size": 612272,
         "url": "https://github.com/zvenson/shineon/releases/download/v3.5.2/shineon-3.5.2.fwsc",
-        "downloads": 789
+        "downloads": 815
        }
       ],
       "sha256sums": "https://github.com/zvenson/shineon/releases/download/v3.5.2/SHA256SUMS",
@@ -6188,7 +6188,7 @@
         "name": "shineon-3.5.fwsc",
         "size": 612233,
         "url": "https://github.com/zvenson/shineon/releases/download/v3.5/shineon-3.5.fwsc",
-        "downloads": 397
+        "downloads": 399
        }
       ],
       "sha256sums": "https://github.com/zvenson/shineon/releases/download/v3.5/SHA256SUMS",
@@ -6269,7 +6269,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-11-27",
      "releases": 7,
-     "downloads": 5533
+     "downloads": 5581
     }
    },
    "fm1-dock": {
@@ -6285,31 +6285,31 @@
         "name": "fm1-dock-1.1.3-analog.fwsc",
         "size": 611118,
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.3/fm1-dock-1.1.3-analog.fwsc",
-        "downloads": 118
+        "downloads": 140
        },
        {
         "name": "fm1-dock-1.1.3-digital.fwsc",
         "size": 611118,
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.3/fm1-dock-1.1.3-digital.fwsc",
-        "downloads": 79
+        "downloads": 98
        },
        {
         "name": "fm1-dock-1.1.3-empty.fwsc",
         "size": 611118,
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.3/fm1-dock-1.1.3-empty.fwsc",
-        "downloads": 89
+        "downloads": 110
        },
        {
         "name": "fm1-dock-1.1.3-klingklang.fwsc",
         "size": 611118,
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.3/fm1-dock-1.1.3-klingklang.fwsc",
-        "downloads": 64
+        "downloads": 79
        },
        {
         "name": "fm1-dock-1.1.3.fwsc",
         "size": 611118,
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.3/fm1-dock-1.1.3.fwsc",
-        "downloads": 417
+        "downloads": 501
        }
       ],
       "sha256sums": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.3/SHA256SUMS",
@@ -6350,7 +6350,7 @@
         "name": "fm1-dock-1.1.2.fwsc",
         "size": 611118,
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.2/fm1-dock-1.1.2.fwsc",
-        "downloads": 343
+        "downloads": 345
        }
       ],
       "sha256sums": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.1.2/SHA256SUMS",
@@ -6502,7 +6502,7 @@
         "name": "fm1-dock-1.0.0.fwsc",
         "size": 611104,
         "url": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.0.0/fm1-dock-1.0.0.fwsc",
-        "downloads": 141
+        "downloads": 142
        }
       ],
       "sha256sums": "https://github.com/joakimeriksson/fm1-dock/releases/download/v1.0.0/SHA256SUMS",
@@ -6515,7 +6515,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-16",
      "releases": 14,
-     "downloads": 11506
+     "downloads": 11872
     }
    },
    "jakehandy-h1": {
@@ -6531,7 +6531,7 @@
         "name": "h1-0.4.0.fwsc",
         "size": 616099,
         "url": "https://github.com/jakehandy/h1/releases/download/v0.4.0/h1-0.4.0.fwsc",
-        "downloads": 3661
+        "downloads": 3835
        }
       ],
       "sha256sums": "https://github.com/jakehandy/h1/releases/download/v0.4.0/SHA256SUMS",
@@ -6548,7 +6548,7 @@
         "name": "h1-0.3.2.fwsc",
         "size": 616099,
         "url": "https://github.com/jakehandy/h1/releases/download/v0.3.2/h1-0.3.2.fwsc",
-        "downloads": 232
+        "downloads": 233
        }
       ],
       "sha256sums": "https://github.com/jakehandy/h1/releases/download/v0.3.2/SHA256SUMS",
@@ -6565,7 +6565,7 @@
         "name": "h1-0.3.1.fwsc",
         "size": 616099,
         "url": "https://github.com/jakehandy/h1/releases/download/v0.3.1/h1-0.3.1.fwsc",
-        "downloads": 27
+        "downloads": 28
        }
       ],
       "sha256sums": "https://github.com/jakehandy/h1/releases/download/v0.3.1/SHA256SUMS",
@@ -6625,15 +6625,56 @@
     ],
     "error": null,
     "stats": {
-     "stars": 66,
+     "stars": 68,
      "license": "MIT",
      "pushed": "2026-11-27",
      "releases": 8,
-     "downloads": 4575
+     "downloads": 4751
     }
    },
    "optimist": {
     "releases": [
+     {
+      "version": "v0.6.2",
+      "title": "Optimist 0.6.2",
+      "date": "2026-12-17",
+      "prerelease": false,
+      "url": "https://github.com/w0ts/optimist/releases/tag/v0.6.2",
+      "assets": [
+       {
+        "name": "optimist-0.6.2-drum-machines.fwsc",
+        "size": 690559,
+        "url": "https://github.com/w0ts/optimist/releases/download/v0.6.2/optimist-0.6.2-drum-machines.fwsc",
+        "downloads": 14
+       },
+       {
+        "name": "optimist-0.6.2-mots-config.fwsc",
+        "size": 858325,
+        "url": "https://github.com/w0ts/optimist/releases/download/v0.6.2/optimist-0.6.2-mots-config.fwsc",
+        "downloads": 20
+       },
+       {
+        "name": "optimist-0.6.2-sd-card-mots.fwsc",
+        "size": 858325,
+        "url": "https://github.com/w0ts/optimist/releases/download/v0.6.2/optimist-0.6.2-sd-card-mots.fwsc",
+        "downloads": 11
+       },
+       {
+        "name": "optimist-0.6.2-synths-2.fwsc",
+        "size": 694680,
+        "url": "https://github.com/w0ts/optimist/releases/download/v0.6.2/optimist-0.6.2-synths-2.fwsc",
+        "downloads": 12
+       },
+       {
+        "name": "optimist-0.6.2-synths.fwsc",
+        "size": 694680,
+        "url": "https://github.com/w0ts/optimist/releases/download/v0.6.2/optimist-0.6.2-synths.fwsc",
+        "downloads": 24
+       }
+      ],
+      "sha256sums": "https://github.com/w0ts/optimist/releases/download/v0.6.2/SHA256SUMS.txt",
+      "sha256files": {}
+     },
      {
       "version": "v0.6.1",
       "title": "Optimist 0.6.1",
@@ -6645,31 +6686,31 @@
         "name": "optimist-0.6.1-drum-machines.fwsc",
         "size": 690578,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6.1/optimist-0.6.1-drum-machines.fwsc",
-        "downloads": 22
+        "downloads": 25
        },
        {
         "name": "optimist-0.6.1-mots-config.fwsc",
         "size": 858352,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6.1/optimist-0.6.1-mots-config.fwsc",
-        "downloads": 23
+        "downloads": 31
        },
        {
         "name": "optimist-0.6.1-sd-card-mots.fwsc",
         "size": 858352,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6.1/optimist-0.6.1-sd-card-mots.fwsc",
-        "downloads": 19
+        "downloads": 20
        },
        {
         "name": "optimist-0.6.1-synths-2.fwsc",
         "size": 694699,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6.1/optimist-0.6.1-synths-2.fwsc",
-        "downloads": 20
+        "downloads": 21
        },
        {
         "name": "optimist-0.6.1-synths.fwsc",
         "size": 694699,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6.1/optimist-0.6.1-synths.fwsc",
-        "downloads": 94
+        "downloads": 114
        }
       ],
       "sha256sums": "https://github.com/w0ts/optimist/releases/download/v0.6.1/SHA256SUMS.txt",
@@ -6696,31 +6737,31 @@
         "name": "optimist-0.6-drum-machines.fwsc",
         "size": 690578,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6/optimist-0.6-drum-machines.fwsc",
-        "downloads": 59
+        "downloads": 60
        },
        {
         "name": "optimist-0.6-mots-config.fwsc",
         "size": 858352,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6/optimist-0.6-mots-config.fwsc",
-        "downloads": 82
+        "downloads": 83
        },
        {
         "name": "optimist-0.6-sd-card-mots.fwsc",
         "size": 858352,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6/optimist-0.6-sd-card-mots.fwsc",
-        "downloads": 27
+        "downloads": 28
        },
        {
         "name": "optimist-0.6-synths-2.fwsc",
         "size": 694699,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6/optimist-0.6-synths-2.fwsc",
-        "downloads": 49
+        "downloads": 50
        },
        {
         "name": "optimist-0.6-synths.fwsc",
         "size": 694699,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.6/optimist-0.6-synths.fwsc",
-        "downloads": 315
+        "downloads": 316
        }
       ],
       "sha256sums": "https://github.com/w0ts/optimist/releases/download/v0.6/SHA256SUMS.txt",
@@ -6747,63 +6788,28 @@
         "name": "optimist-0.5-drum-machines.fwsc",
         "size": 690455,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.5/optimist-0.5-drum-machines.fwsc",
-        "downloads": 101
+        "downloads": 102
        },
        {
         "name": "optimist-0.5-mots-config.fwsc",
         "size": 858225,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.5/optimist-0.5-mots-config.fwsc",
-        "downloads": 114
+        "downloads": 115
        },
        {
         "name": "optimist-0.5-synths-2.fwsc",
         "size": 694575,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.5/optimist-0.5-synths-2.fwsc",
-        "downloads": 84
+        "downloads": 85
        },
        {
         "name": "optimist-0.5-synths.fwsc",
         "size": 694575,
         "url": "https://github.com/w0ts/optimist/releases/download/v0.5/optimist-0.5-synths.fwsc",
-        "downloads": 514
+        "downloads": 515
        }
       ],
       "sha256sums": "https://github.com/w0ts/optimist/releases/download/v0.5/SHA256SUMS.txt",
-      "sha256files": {}
-     },
-     {
-      "version": "v0.2.1",
-      "title": "Optimist 0.2.1",
-      "date": "2026-11-24",
-      "prerelease": false,
-      "url": "https://github.com/w0ts/optimist/releases/tag/v0.2.1",
-      "assets": [
-       {
-        "name": "optimist-0.2.1-drum-machines.fwsc",
-        "size": 610830,
-        "url": "https://github.com/w0ts/optimist/releases/download/v0.2.1/optimist-0.2.1-drum-machines.fwsc",
-        "downloads": 98
-       },
-       {
-        "name": "optimist-0.2.1-synths-2.fwsc",
-        "size": 610830,
-        "url": "https://github.com/w0ts/optimist/releases/download/v0.2.1/optimist-0.2.1-synths-2.fwsc",
-        "downloads": 90
-       },
-       {
-        "name": "optimist-0.2.1-synths.fwsc",
-        "size": 610830,
-        "url": "https://github.com/w0ts/optimist/releases/download/v0.2.1/optimist-0.2.1-synths.fwsc",
-        "downloads": 92
-       },
-       {
-        "name": "optimist-0.2.1-synths_USBaudio_BTaudio_BTmidi.fwsc",
-        "size": 610830,
-        "url": "https://github.com/w0ts/optimist/releases/download/v0.2.1/optimist-0.2.1-synths_USBaudio_BTaudio_BTmidi.fwsc",
-        "downloads": 88
-       }
-      ],
-      "sha256sums": "https://github.com/w0ts/optimist/releases/download/v0.2.1/SHA256SUMS.txt",
       "sha256files": {}
      }
     ],
@@ -6811,9 +6817,9 @@
     "stats": {
      "stars": 45,
      "license": "GPL-3.0",
-     "pushed": "2026-12-17",
-     "releases": 12,
-     "downloads": 5530
+     "pushed": "2026-12-18",
+     "releases": 13,
+     "downloads": 5662
     }
    },
    "remotefm1": {
@@ -6829,19 +6835,19 @@
         "name": "remote-0.4.1.fwsc",
         "size": 614938,
         "url": "https://github.com/Quixotic7/RemoteFM1/releases/download/v0.4.1/remote-0.4.1.fwsc",
-        "downloads": 709
+        "downloads": 741
        },
        {
         "name": "remote-usb-0.4.1.fwsc",
         "size": 614938,
         "url": "https://github.com/Quixotic7/RemoteFM1/releases/download/v0.4.1/remote-usb-0.4.1.fwsc",
-        "downloads": 63
+        "downloads": 67
        },
        {
         "name": "remote-wifi-0.4.1.fwsc",
         "size": 614938,
         "url": "https://github.com/Quixotic7/RemoteFM1/releases/download/v0.4.1/remote-wifi-0.4.1.fwsc",
-        "downloads": 64
+        "downloads": 67
        }
       ],
       "sha256sums": "https://github.com/Quixotic7/RemoteFM1/releases/download/v0.4.1/SHA256SUMS",
@@ -6858,7 +6864,7 @@
         "name": "remote-0.4.0.fwsc",
         "size": 614938,
         "url": "https://github.com/Quixotic7/RemoteFM1/releases/download/v0.4.0/remote-0.4.0.fwsc",
-        "downloads": 614
+        "downloads": 615
        },
        {
         "name": "remote-usb-0.4.0.fwsc",
@@ -6971,11 +6977,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 77,
+     "stars": 79,
      "license": "GPL-3.0",
      "pushed": "2026-12-12",
      "releases": 15,
-     "downloads": 3182
+     "downloads": 3228
     }
    },
    "mutable-dreams": {
@@ -6991,7 +6997,7 @@
         "name": "Mutable-Dreams-2.5.fwsc",
         "size": 614944,
         "url": "https://github.com/kidbee85-beep/mutable-dreams/releases/download/v2.5/Mutable-Dreams-2.5.fwsc",
-        "downloads": 731
+        "downloads": 817
        }
       ],
       "sha256sums": null,
@@ -7008,7 +7014,7 @@
         "name": "Mutable-Dreams-2.5-D06042DC-TEST.fwsc",
         "size": 614944,
         "url": "https://github.com/kidbee85-beep/mutable-dreams/releases/download/v2.5.0-test.2/Mutable-Dreams-2.5-D06042DC-TEST.fwsc",
-        "downloads": 29
+        "downloads": 31
        }
       ],
       "sha256sums": "https://github.com/kidbee85-beep/mutable-dreams/releases/download/v2.5.0-test.2/SHA256SUMS.txt",
@@ -7085,11 +7091,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 53,
+     "stars": 54,
      "license": "GPL-3.0",
      "pushed": "2026-12-10",
      "releases": 14,
-     "downloads": 4439
+     "downloads": 4527
     }
    },
    "tessera": {
@@ -7115,25 +7121,25 @@
         "name": "tessera-3.7.8-1core.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/v3.7.8/tessera-3.7.8-1core.fwsc",
-        "downloads": 26
+        "downloads": 38
        },
        {
         "name": "tessera-3.7.8.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/v3.7.8/tessera-3.7.8.fwsc",
-        "downloads": 171
+        "downloads": 220
        },
        {
         "name": "tessera-midi-3.7.8-1core.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/v3.7.8/tessera-midi-3.7.8-1core.fwsc",
-        "downloads": 17
+        "downloads": 22
        },
        {
         "name": "tessera-midi-3.7.8.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/v3.7.8/tessera-midi-3.7.8.fwsc",
-        "downloads": 19
+        "downloads": 24
        }
       ],
       "sha256sums": "https://github.com/Rastapopolix/tessera/releases/download/v3.7.8/SHA256SUMS",
@@ -7150,13 +7156,13 @@
         "name": "tessera-midi-1.1-1core.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/midi-v1.1/tessera-midi-1.1-1core.fwsc",
-        "downloads": 7
+        "downloads": 11
        },
        {
         "name": "tessera-midi-1.1.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/midi-v1.1/tessera-midi-1.1.fwsc",
-        "downloads": 19
+        "downloads": 28
        }
       ],
       "sha256sums": "https://github.com/Rastapopolix/tessera/releases/download/midi-v1.1/SHA256SUMS",
@@ -7173,13 +7179,13 @@
         "name": "tessera-midi-1.0-1core.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/midi-v1.0/tessera-midi-1.0-1core.fwsc",
-        "downloads": 19
+        "downloads": 21
        },
        {
         "name": "tessera-midi-1.0.fwsc",
         "size": 610617,
         "url": "https://github.com/Rastapopolix/tessera/releases/download/midi-v1.0/tessera-midi-1.0.fwsc",
-        "downloads": 22
+        "downloads": 24
        }
       ],
       "sha256sums": "https://github.com/Rastapopolix/tessera/releases/download/midi-v1.0/SHA256SUMS",
@@ -7208,11 +7214,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 45,
+     "stars": 46,
      "license": "GPL-3.0",
-     "pushed": "2026-12-17",
+     "pushed": "2026-12-18",
      "releases": 53,
-     "downloads": 5055
+     "downloads": 5144
     }
    },
    "sloopdx": {
@@ -7228,7 +7234,7 @@
         "name": "felucca-4.0.2.fwsc",
         "size": 610154,
         "url": "https://github.com/zvenson/dxsloop/releases/download/v4.0.2/felucca-4.0.2.fwsc",
-        "downloads": 4578
+        "downloads": 4645
        }
       ],
       "sha256sums": null,
@@ -7245,7 +7251,7 @@
         "name": "felucca-4.0.1.fwsc",
         "size": 610154,
         "url": "https://github.com/zvenson/dxsloop/releases/download/v4.0.1/felucca-4.0.1.fwsc",
-        "downloads": 573
+        "downloads": 574
        }
       ],
       "sha256sums": null,
@@ -7262,7 +7268,7 @@
         "name": "felucca-4.0.fwsc",
         "size": 610130,
         "url": "https://github.com/zvenson/dxsloop/releases/download/v4.0/felucca-4.0.fwsc",
-        "downloads": 321
+        "downloads": 322
        }
       ],
       "sha256sums": null,
@@ -7326,7 +7332,7 @@
      "license": "GPL-3.0",
      "pushed": "2026-12-02",
      "releases": 7,
-     "downloads": 5971
+     "downloads": 6040
     }
    },
    "mono2k": {
@@ -7342,7 +7348,7 @@
         "name": "mono2k-1.13.fwsc",
         "size": 614123,
         "url": "https://github.com/InigoHernandez/mono2k/releases/download/v1.13/mono2k-1.13.fwsc",
-        "downloads": 1754
+        "downloads": 1793
        }
       ],
       "sha256sums": null,
@@ -7415,11 +7421,11 @@
     ],
     "error": null,
     "stats": {
-     "stars": 46,
+     "stars": 47,
      "license": "GPL-3.0",
      "pushed": "2026-11-20",
      "releases": 32,
-     "downloads": 2945
+     "downloads": 2985
     }
    },
    "frasil": {
@@ -7435,7 +7441,7 @@
         "name": "frasil-3.5.fwsc",
         "size": 616816,
         "url": "https://github.com/styvesgoupil/frasil/releases/download/v3.5/frasil-3.5.fwsc",
-        "downloads": 640
+        "downloads": 687
        }
       ],
       "sha256sums": null,
@@ -7452,7 +7458,7 @@
         "name": "frasil-3.4.1.fwsc",
         "size": 616003,
         "url": "https://github.com/styvesgoupil/frasil/releases/download/v3.4.1/frasil-3.4.1.fwsc",
-        "downloads": 929
+        "downloads": 930
        }
       ],
       "sha256sums": null,
@@ -7486,7 +7492,7 @@
         "name": "frasil-3.3.1.fwsc",
         "size": 614938,
         "url": "https://github.com/styvesgoupil/frasil/releases/download/v3.3.1/frasil-3.3.1.fwsc",
-        "downloads": 312
+        "downloads": 313
        }
       ],
       "sha256sums": null,
@@ -7503,7 +7509,7 @@
         "name": "frasil-3.3.fwsc",
         "size": 614938,
         "url": "https://github.com/styvesgoupil/frasil/releases/download/v3.3/frasil-3.3.fwsc",
-        "downloads": 135
+        "downloads": 136
        }
       ],
       "sha256sums": null,
@@ -7533,7 +7539,7 @@
      "license": "MPL-2.0",
      "pushed": "2026-12-08",
      "releases": 15,
-     "downloads": 3948
+     "downloads": 4017
     }
    }
   }
