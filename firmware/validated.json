@@ -550,6 +550,23 @@
       "supersededBy": "ghoulbox-v2.4.1"
     },
     {
+      "id": "ghoulbox",
+      "version": "ghoulbox-v2.4.1",
+      "file": "ghoulbox-2.4.1.fwsc",
+      "sha256": "306b95a341a49f90d17fb4b555d91c10fef8de04ef5d18a4ff8a7ab41c205886",
+      "date": "2026-12-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "tools/fm1_autotest.py: installed over stock V16 (FM-1 reports FM-1_900); notes on ch 1, 2, 3, 10 sounded on the FM-1's USB audio, ch 3 at the right pitch; reverted to stock V16 (FM-1_016), stock notes sound again. By hand on the device: keys, arp, fx, instruments",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "gr-mm",
       "version": "v2.0.2",
       "file": "grimm.fwsc",
