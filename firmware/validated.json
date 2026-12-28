@@ -861,6 +861,23 @@
       "supersededBy": "v2.8"
     },
     {
+      "id": "skiff",
+      "version": "v2.8",
+      "file": "skiff-2.8.fwsc",
+      "sha256": "a1823a4dc42b130fb7b29272fc093610a21dca7dead790c1bfa387c8852a1d8e",
+      "date": "2026-12-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "tools/fm1_autotest.py: installed over stock V16 (FM-1 reports FM-1_728); notes on ch 1, 2, 3 sounded on the FM-1's USB audio, ch 1, 2, 3 at the right pitch; ch 10 silent; reverted to stock V16 (FM-1_016), stock notes sound again. By hand on the device: keys, knobs, drums",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "sloop",
       "version": "v2.7.1",
       "file": "sloop-2.7.1.fwsc",
