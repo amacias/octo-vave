@@ -90,7 +90,7 @@
       "desc": "OP-XY-inspired groovebox by Charles Vestal: eight colour-coded tracks, 85 factory presets, a 64-step sequencer with step tricks and parameter locks, weave\u2026",
       "license": "MPL-2.0",
       "stars": 197,
-      "downloads": 15370,
+      "downloads": 15372,
       "score": 14.929,
       "curated": true
     },
@@ -116,8 +116,8 @@
       "desc": "Joakim Eriksson's one-install firmware: synths are modules in flash slots that you pick from the HOME screen and deploy over USB MIDI, with a browser console\u2026",
       "license": "GPL-3.0",
       "stars": 99,
-      "downloads": 17192,
-      "score": 14.357,
+      "downloads": 17194,
+      "score": 14.358,
       "curated": true
     },
     {
@@ -389,7 +389,7 @@
       "desc": "Physically modelled electric piano, vibraphone and marimba with no samples, plus effects, arpeggiator, sequencer, scales and a web emulator",
       "license": "GPL-3.0",
       "stars": 22,
-      "downloads": 9003,
+      "downloads": 9004,
       "score": 12.241,
       "curated": true
     }
