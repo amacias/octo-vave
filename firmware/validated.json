@@ -301,6 +301,23 @@
       "supersededBy": "v1.8.6"
     },
     {
+      "id": "felucca",
+      "version": "v1.8.6",
+      "file": "felucca-1.8.6.fwsc",
+      "sha256": "65e71cbb4c46e25f49673ab093e4f774cecce0b7f864b77b6a7f3f3f9765afd7",
+      "date": "2026-12-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "tools/fm1_autotest.py: installed over stock V16 (FM-1 reports FM-1_918); notes on ch 1, 2, 3 sounded on the FM-1's USB audio, ch 1, 2, 3 at the right pitch; ch 10 silent; reverted to stock V16 (FM-1_016), stock notes sound again. By hand on the device: the owner's verdict is clean (no details given)",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "fm1-dock",
       "version": "v1.0.1",
       "file": "fm1-dock-1.0.1-analog.fwsc",
