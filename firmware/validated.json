@@ -370,6 +370,23 @@
       "supersededBy": "v1.2.0"
     },
     {
+      "id": "fm1-dock",
+      "version": "v1.2.0",
+      "file": "fm1-dock-1.2.0-analog.fwsc",
+      "sha256": "9aa6b0672d3c3cdfb5d6dd2cc2ed03f49b8e43458bcc2972cc0cde81f4df9813",
+      "date": "2026-12-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "tools/fm1_autotest.py: installed over stock V16 (FM-1 reports FM-1_921); notes on ch 1, 2, 3, 10 sounded on the FM-1's USB audio, ch 1, 2, 3 at the right pitch; reverted to stock V16 (FM-1_016), stock notes sound again. By hand on the device: synths, options, keys, seq, arps",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "fm1open",
       "version": "V13",
       "file": "FM1-Open-V13-Workbench.html",
