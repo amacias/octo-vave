@@ -53,6 +53,23 @@
       "supersededBy": "v1.3.3"
     },
     {
+      "id": "amb1",
+      "version": "v1.3.3",
+      "file": "amb-1.3.3.fwsc",
+      "sha256": "e914a867ca9a817830cfb364d375ec5870a0edb68b542570840e8a327fe022c9",
+      "date": "2026-12-28",
+      "steps": {
+        "install": true,
+        "run": true,
+        "revert": true
+      },
+      "result": "clean",
+      "checks": "tools/fm1_autotest.py: installed over stock V16 (FM-1 reports FM-1_701; the package header says FM-1_7010303); notes sent over MIDI on ch 1, 2, 3, 10 weren't heard by the computer; reverted to stock V16 (FM-1_016), stock notes sound again. By hand on the device: pieces, knobs, save, screen, keys",
+      "notes": "",
+      "method": "manual",
+      "stock": "V16"
+    },
+    {
       "id": "choralroot",
       "version": "v0.25.1",
       "file": "choralroot-0.25.1.fwsc",
