@@ -45,7 +45,6 @@ from urllib.parse import parse_qs, urlparse
 ROOT = Path(__file__).resolve().parent.parent
 sys.path[:0] = [str(ROOT), str(ROOT / "tools")]
 import server  # noqa: E402  (release lists and checked downloads, shared with the app)
-from fm1_issue import top_ids  # noqa: E402  (reports are only accepted for the top 30)
 from fm1_validate import PRIVATE  # noqa: E402
 from fm1_watch import ver_key  # noqa: E402
 
@@ -117,13 +116,32 @@ def merged_records():
     return json.loads(git("show", "origin/main:firmware/validated.json"))["validations"]
 
 
+def ranks():
+    """Leaderboard rank by firmware id (the homepage's top 30)."""
+    return {p["id"]: p["rank"] for p in server.firmware_view()["ranked"][:server.TOP_LIST] if p.get("id")}
+
+
+def submittable(fid, rank):
+    """Reports are only accepted for M-VAVE's own firmware and the top 30."""
+    return fid in rank or (server.catalog_entry(fid) or {}).get("kind") != "community"
+
+
+def to_submit(st):
+    """Results without a pull request. One outside the top 30 stays saved and out of the way: it isn't
+    listed for testing again, and it can be submitted if the firmware makes the leaderboard."""
+    rank = ranks()
+    return [r for r in st["results"] if not r.get("pr") and submittable(r["id"], rank)]
+
+
 def candidates(everything=False):
-    """The newest stable release of each catalogued firmware that has no record on this stock.
-    Leaves out versions already tested on an older stock, unless `everything`."""
+    """The newest stable release of each catalogued firmware that has no record on this stock, by
+    leaderboard rank (the homepage's), then the unranked ones. Leaves out versions already tested on
+    an older stock, unless `everything`."""
     done = load_state()["results"]
     records = merged_records()
-    sources = server.firmware_view()["releases"].get("sources", {})
-    top = top_ids()
+    view = server.firmware_view()
+    sources = view["releases"].get("sources", {})
+    rank = ranks()
     out = []
     for fw in server.catalog()["firmware"]:
         if fw["id"] == "official":
@@ -137,10 +155,10 @@ def candidates(everything=False):
             continue
         if any(r["id"] == fw["id"] and ver_key(r["version"]) == ver_key(rel["version"]) for r in done):
             continue
-        out.append({"id": fw["id"], "name": fw["name"], "version": rel["version"], "date": rel.get("date"),
+        out.append({"rank": rank.get(fw["id"]), "id": fw["id"], "name": fw["name"], "version": rel["version"], "date": rel.get("date"),
                     "files": files, "notes": rel.get("url"), "why": f"tested on {same[0].get('stock') or 'V15'} only" if same else "not tested",
-                    "submittable": fw.get("kind") != "community" or fw["id"] in top})
-    return out
+                    "submittable": submittable(fw["id"], rank)})
+    return sorted(out, key=lambda c: (c["rank"] or 999, c["id"]))
 
 
 def find_candidate(fid):
@@ -573,6 +591,8 @@ def finish(result, played, notes=""):
     st["current"] = None
     save_state(st)
     say(f"  {cur['name']} {cur['version']}: {result}, stock {STOCK} is back and sounds")
+    if not submittable(cur["id"], ranks()):
+        say("  Saved on this computer only: it isn't in the top 30, so it won't be offered for submitting.")
 
 
 def revert():
@@ -643,7 +663,7 @@ def submit(yes=False, footer=""):
     """Send the results in the way every validation goes: a validation report, the accepted label, the
     workflow's branch, a pull request. Each step is saved, so a run that was cut off goes on from there."""
     st = load_state()
-    todo = [r for r in st["results"] if not r.get("pr")]
+    todo = to_submit(st)
     if not todo:
         raise Stop("No results waiting to be submitted.")
     ready = []
@@ -707,6 +727,18 @@ def ask(prompt, allowed=None):
             return a if allowed is None else a.lower()
 
 
+def pick(rows, text):
+    """The releases named in `text` by rank number or id, in that order, and the words that match none."""
+    chosen, unknown = [], []
+    for word in re.split(r"[\s,]+", text.strip().lower()):
+        c = next((c for c in rows if word.lstrip("#") in (str(c["rank"]), c["id"])), None) if word else None
+        if c and c not in chosen:
+            chosen.append(c)
+        elif word and not c:
+            unknown.append(word)
+    return chosen, unknown
+
+
 def finish_interactive(cur):
     s = cur.get("smoke", {})
     action(f"Play {cur['name']} {cur['version']} on the FM-1: keys, knobs, presets, screen.",
@@ -732,11 +764,15 @@ def interactive():
     refresh()
     rows = candidates()
     if rows:
-        say(f"\nNew releases without a test on stock {STOCK}:")
-        for i, c in enumerate(rows, 1):
-            say(f"  {i:>2}  {c['name']} {c['version']}  ({c['date']})" + ("" if c["submittable"] else f"  {LOCAL_ONLY}"))
-        picks = [int(n) for n in re.findall(r"\d+", input("\nWhich ones? Numbers separated by spaces (Enter: none): "))]
-        chosen = [rows[n - 1] for n in dict.fromkeys(picks) if 0 < n <= len(rows)]
+        say(f"\nNew releases without a test on stock {STOCK}, by leaderboard rank:")
+        for c in rows:
+            say(f"  {c['rank'] or '-':>2}  {c['name']} {c['version']}  ({c['date']})"
+                + ("" if c["rank"] else f"  type {c['id']}") + ("" if c["submittable"] else f"  {LOCAL_ONLY}"))
+        while True:
+            chosen, unknown = pick(rows, input("\nWhich ones? Rank numbers separated by spaces (Enter: none): "))
+            if not unknown:
+                break
+            say(f"  not in the list: {', '.join(unknown)}")
         for c in chosen:
             c["asset"] = c["files"][0]
             if len(c["files"]) > 1:
@@ -755,7 +791,7 @@ def interactive():
                     finish_interactive(test(c["id"], c["asset"]))
     else:
         say(f"Every catalogued firmware's newest stable release is tested on stock {STOCK}.")
-    if any(not r.get("pr") for r in load_state()["results"]) and submit():
+    if to_submit(load_state()) and submit():
         if ask("\nFile these reports publicly, accept them and open the pull requests? [y/n] ", ("y", "n")) == "y":
             submit(yes=True)
         else:
@@ -809,7 +845,7 @@ def main():
             refresh()
             rows = candidates(o.all)
             say(json.dumps(rows, indent=1) if o.json else "\n".join(
-                f"{c['id']:<14} {c['version']:<18} {c['date']}  {c['why']:<18} {', '.join(c['files'])}" + ("" if c["submittable"] else f"  {LOCAL_ONLY}") for c in rows) or "nothing to test")
+                f"{c['rank'] or '-':>2}  {c['id']:<14} {c['version']:<18} {c['date']}  {c['why']:<18} {', '.join(c['files'])}" + ("" if c["submittable"] else f"  {LOCAL_ONLY}") for c in rows) or "nothing to test")
         elif o.cmd == "test":
             refresh()
             test(o.id, o.asset)
@@ -826,8 +862,10 @@ def main():
                     save_state(st)
         elif o.cmd == "drop":
             st = load_state()
+            gone = [r for r in st["results"] if r["id"] == o.id]
             st["results"] = [r for r in st["results"] if r["id"] != o.id]
             save_state(st)
+            say("\n".join(f"removed {r['name']} {r['version']} ({r['result']})" for r in gone) or f"no saved result for {o.id}")
         elif o.cmd == "status":
             say(json.dumps(load_state(), indent=1))
         elif o.cmd == "submit":
