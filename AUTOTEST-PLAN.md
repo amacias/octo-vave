@@ -2,6 +2,11 @@
 
 Status as of 2026-10-20. This plan was first proposed on 2026-10-19 and has been updated with what is built since.
 
+> **Update 2026-12-28:** built as a script instead of an app button: `tools/fm1_autotest.py`, with the
+> `/test-firmware` skill. Decided: picking releases for a run approves flashing that batch, supervised,
+> never unattended; no "auto-tested" tier, because the owner plays each firmware and decides the outcome.
+> USB audio does carry the synth sound. Still open: backing up user data (issue #1).
+
 ## Goal
 
 The goal is one button in the app that takes a new firmware release through the whole cycle without manual steps:
