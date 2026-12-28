@@ -383,10 +383,10 @@ def smoke_here():
             rate = int(d["default_samplerate"])
 
             def record(secs, during=lambda: None):
-                buf = sd.rec(int(secs * rate), samplerate=rate, channels=min(2, d["max_input_channels"]), device=i, dtype="float32")
+                buf = sd.rec(int(secs * rate), samplerate=rate, channels=d["max_input_channels"], device=i, dtype="float32")
                 during()
                 sd.wait()
-                x = buf.mean(axis=1)
+                x = buf[:, int((buf ** 2).sum(axis=0).argmax())]  # the loudest: LOOM-8 sends ten, one per track
                 return x - x.mean()
 
             try:
@@ -421,6 +421,8 @@ def smoke_here():
             except sd.PortAudioError as e:
                 r.setdefault("audio_errors", []).append(f"{kind}: {e}")
                 continue
+            if kind == "mic" and sum(h.get("in_tune", False) for h in got.values()) < 2:
+                continue  # room noise passes for a note now and then: too little to put in a record
             if any(h["sounded"] for h in got.values()) or not r["channels"]:
                 r["audio"], r["channels"] = kind, got
             if any(h["sounded"] for h in got.values()):
