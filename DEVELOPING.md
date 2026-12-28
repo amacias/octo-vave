@@ -67,6 +67,10 @@ FM-1-RE's notes). It installs only when you click, one firmware at a time:
   an identity the FM-1 refuses as an update (SLOOP, GHOULBOX and Hortator are all `FM-1_900`).
   Going from V16 back to V15 garbles presets, and the dialog warns about it.
 
+`tools/fm1_autotest.py` is the exception: it flashes releases nobody has validated yet, for testing. Only
+the ones its user picks for that run, checked by SHA256, one at a time, each from stock and back to
+stock, with someone at the FM-1. Never unattended.
+
 Everything else goes through each project's own installer, or M-UPGRADE with `FM-1.fwsc`. After
 flashing another way, log it under **On the device** on the Firmware tab.
 
@@ -133,6 +137,7 @@ firmware/validated.json validation records (the octopus)
 firmware/library/       downloaded firmware files (not committed)
 data/                   settings, patches, firmware state, caches (not committed)
 tools/fm1_test.py       interactive command-line MIDI tester
+tools/fm1_autotest.py   test new releases on a real FM-1 and submit the results (flash page: autotest.html)
 tools/fm1_validate.py   record and check firmware validations
 tools/fm1_discover.py   run firmware discovery from the command line
 tools/fm1_watch.py      grey out validations superseded by new releases (nightly)
@@ -140,5 +145,5 @@ tools/fm1_newcomers.py  catalogue issues for uncatalogued top-10 firmware (night
 tools/fm1_site.py       publish the firmware list to the homepage (nightly)
 tools/build_msi.py      build, test and publish the Windows installer
 packaging/              installer recipe (setup_msi.py) and app icon
-.claude/skills/         Claude Code skills for this project (build-msi)
+.claude/skills/         Claude Code skills for this project (build-msi, test-firmware)
 ```

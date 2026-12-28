@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>FM-1 autotest: flashing</title>
+<style>
+  body { font: 16px/1.5 system-ui, sans-serif; margin: 2rem; background: #17181c; color: #eee; }
+  progress { width: 100%; height: 1.2rem; }
+  #msg { white-space: pre-wrap; }
+</style>
+<h1 id="title">FM-1 autotest</h1>
+<p>Keep this window open and the FM-1 plugged in. It closes by itself.</p>
+<progress id="bar" max="1" value="0"></progress>
+<p id="msg">Starting…</p>
+<script type="module">
+// The flashing half of tools/fm1_autotest.py: runs one job with the app's own flasher
+// (web/fm1flash.js) and reports back. The script hands each job out once, so a reload can't
+// flash twice.
+import { installPackage, locate, packageInfo, sha256Hex, sameIdentity } from "./fm1flash.js";
+
+const token = new URLSearchParams(location.search).get("t");
+const $ = (id) => document.getElementById(id);
+const say = (text) => { $("msg").textContent = text; };
+const post = (event) => fetch(`/event?t=${token}`, { method: "POST", body: JSON.stringify(event) });
+const fail = (code, message) => Object.assign(new Error(message), { code });
+let access = null, busy = false;
+addEventListener("beforeunload", (e) => { if (busy) e.preventDefault(); });
+
+async function run(job) {
+  $("title").textContent = job.title;
+  say("If Chrome asks to use your MIDI devices, click Allow.");
+  await post({ step: "permission" });
+  access = await navigator.requestMIDIAccess({ sysex: true });
+  await post({ step: "find" });
+  const dev = await locate(access);
+  if (job.mode === "identify") { dev.link.close(); return { identity: dev.id.text, ota: dev.id.ota }; }
+
+  const stop = (code, message) => { dev.link.close(); throw fail(code, message); };
+  const file = new Uint8Array(await (await fetch(`/file?t=${token}`)).arrayBuffer());
+  if (await sha256Hex(file) !== job.sha256) stop("sha256", "The file doesn't match its SHA256. Nothing was sent.");
+  const pkg = packageInfo(file);
+  if (!pkg) stop("package", "This file isn't an FM-1 firmware package (.fwsc). Nothing was sent.");
+  if (job.require && (dev.id.ota || dev.id.text !== job.require)) {
+    stop("baseline", `The FM-1 reports ${dev.id.text}, not stock ${job.require}. Nothing was sent.`);
+  }
+  if (job.stock && !dev.id.ota && dev.id.text === pkg.product) {
+    dev.link.close();
+    return { identity: dev.id.text, expected: pkg.product, matches: true, already: true };
+  }
+  busy = true;
+  let shown = -1;
+  const r = await installPackage(access, file, { dev, step: (name, d) => {
+    if (name === "write") {
+      $("bar").value = d.bytes / d.total;
+      const pct = Math.min(100, Math.floor(20 * d.bytes / d.total) * 5);
+      if (pct === shown) return;
+      shown = pct;
+      say(`Writing: ${pct}%`);
+      post({ step: "write", pct });
+    } else { say(`Step: ${name}`); post({ step: name }); }
+  } });
+  return { ...r, matches: sameIdentity(r.identity, r.expected) };
+}
+
+async function main() {
+  const res = await fetch(`/job?t=${token}`);
+  if (!res.ok) { say("This job was already started. Go back to the terminal."); return; }
+  let done;
+  try { done = { ok: true, ...(await run(await res.json())) }; }
+  catch (e) { done = { ok: false, code: e.code || e.name, message: e.message }; }
+  busy = false;
+  // Windows MIDI ports are exclusive: give them back before the script tests the FM-1
+  if (access) for (const p of [...access.inputs.values(), ...access.outputs.values()]) await p.close().catch(() => {});
+  await post({ done });
+  say(done.ok ? "Done." : done.message);
+  window.close();
+}
+main();
+</script>
+</html>

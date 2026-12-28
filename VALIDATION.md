@@ -14,7 +14,17 @@ were tested on V15). The colour is the outcome:
 Validation is done hands-on (for example in a Claude Code session with the FM-1 on USB), never
 by the dashboard itself. The dashboard only reads `firmware/validated.json`.
 
+## Semi-automatic
+
+`python tools/fm1_autotest.py` (Windows, Chrome) lists the untested releases and, for each one you pick,
+downloads it, flashes it, checks identity, MIDI and sound, waits while you play it, puts stock back and
+submits the result the usual way (below): a filled-in report, the `accepted` label (maintainers only) and the
+pull request the workflow prepares. You still decide the outcome: it can't see the screen or press
+keys and knobs. It needs `pip install numpy sounddevice`, `git` and `gh`. In Claude Code: `/test-firmware`.
+
 ## Procedure
+
+The same session by hand.
 
 Run one firmware at a time. The person at the synth does every flash; the session only guides
 and checks. Ask for each action as one clearly marked prompt, separate from status updates.
