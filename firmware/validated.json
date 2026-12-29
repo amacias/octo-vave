@@ -644,7 +644,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_100; the package header says FM-1_10001400); notes on ch 2 sounded on the FM-1's USB audio (bright, percussive), ch 3 faint, ch 1 and 10 silent; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'LOOM-8 FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v0.45"
+      "supersededBy": "v0.46"
     },
     {
       "id": "loom-8",
@@ -662,7 +662,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v0.45"
+      "supersededBy": "v0.46"
     },
     {
       "id": "loom-8",
@@ -679,7 +679,8 @@
       "checks": "tools/fm1_autotest.py: installed over stock V16 (FM-1 reports FM-1_100; the package header says FM-1_10004500); notes on ch 2, 3 sounded on the FM-1's USB audio, ch 2, 3 at the right pitch; ch 1, 10 silent; reverted to stock V16 (FM-1_016), stock notes sound again. By hand on the device: drums, different kits, sequence play",
       "notes": "",
       "method": "manual",
-      "stock": "V16"
+      "stock": "V16",
+      "supersededBy": "v0.46"
     },
     {
       "id": "melodee",
