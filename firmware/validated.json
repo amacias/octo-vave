@@ -264,7 +264,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_901); notes on ch 1 sounded on the FM-1's USB audio (with a strong sub octave), ch 2-3 and 10 silent; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'DUELL', USB audio 'Line (Felucca)'. Bitimbral; how the second part takes MIDI was not looked into. Screen, knobs and keys not checked.",
-      "supersededBy": "v1.6.2"
+      "supersededBy": "v1.7.3"
     },
     {
       "id": "felucca",
@@ -481,7 +481,7 @@
       "result": "clean",
       "checks": "installed with FoMni's web installer over stock (FM-1 reports FM-1_8000400); played and checked by hand on the device by the user: loaded correctly, 'cool little chord synth' (Sound check not run); reverted with Octo-Vave's Install on Stock V15",
       "notes": "The library file matches the file FoMni's installer serves. FoMni is a beta. Its installer's own 'Back to the stock firmware' asks for M-VAVE's FM-1.fwsc file; not used here.",
-      "supersededBy": "v0.5.1"
+      "supersededBy": "v0.5.2"
     },
     {
       "id": "fomni",
@@ -497,7 +497,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_800; the package header says FM-1_8000401); notes on ch 1 sounded at the right pitch on the FM-1's USB audio, ch 2-3 and 10 silent; sends its notes out on ch 1; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'FoMni FM-1', USB audio 'Line (Felucca)'. FoMni is a beta. Screen, knobs and keys not checked.",
-      "supersededBy": "v0.5.1"
+      "supersededBy": "v0.5.2"
     },
     {
       "id": "frodhes",
@@ -513,7 +513,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_958); notes on ch 1-3 and 10 sounded at the right pitch on the FM-1's USB audio; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Frodhes FM-1', USB audio 'Line (Frodhes FM-1)'. Plain frodhes-0.9.8.fwsc (not the smk37/mke builds). Screen, knobs and keys not checked.",
-      "supersededBy": "v1.0.2"
+      "supersededBy": "v1.0.3"
     },
     {
       "id": "ghoulbox",
@@ -644,7 +644,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_100; the package header says FM-1_10001400); notes on ch 2 sounded on the FM-1's USB audio (bright, percussive), ch 3 faint, ch 1 and 10 silent; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'LOOM-8 FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v0.46"
+      "supersededBy": "v0.47"
     },
     {
       "id": "loom-8",
@@ -662,7 +662,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v0.46"
+      "supersededBy": "v0.47"
     },
     {
       "id": "loom-8",
@@ -680,7 +680,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v0.46"
+      "supersededBy": "v0.47"
     },
     {
       "id": "melodee",
@@ -744,7 +744,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_9533); notes on ch 1-3 and 10 sounded on the FM-1's USB audio, pitch about 30-45 cents flat (analog-style tuning?); reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Felucca', USB audio 'Line (Felucca)'. Plain obervave-3.3.2.fwsc (not the smk37/mke/elite builds). Screen, knobs and keys not checked.",
-      "supersededBy": "v4.0"
+      "supersededBy": "v4.1"
     },
     {
       "id": "obervave",
@@ -762,7 +762,7 @@
       "notes": "The ARP seems to get stuck sometimes on this new version.",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v4.0"
+      "supersededBy": "v4.1"
     },
     {
       "id": "obervave",
@@ -780,7 +780,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v4.0"
+      "supersededBy": "v4.1"
     },
     {
       "id": "official",
@@ -844,7 +844,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_300; the package header says FM-1_3000602); notes on ch 1-3 sounded at the right pitch on the FM-1's USB audio, ch 10 quieter; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'Polly FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v0.6.5"
+      "supersededBy": "v0.7"
     },
     {
       "id": "ravel",
@@ -1041,7 +1041,7 @@
       "result": "clean",
       "checks": "installed, run and reverted to stock V15 by the owner on a real FM-1; stock sound check 8/8 passed after the revert",
       "notes": "",
-      "supersededBy": "v1.3.1"
+      "supersededBy": "v1.4"
     },
     {
       "id": "x0x",
@@ -1057,7 +1057,7 @@
       "result": "clean",
       "checks": "automated test, the owner not at the synth: installed over stock with Octo-Vave's flasher (FM-1 reports FM-1_901; the package header says FM-1_9010201); notes on ch 2-3 sounded at the right pitch on the FM-1's USB audio, ch 10 sounded, ch 1 notes silent; reverted with Octo-Vave's Stock V15 Install (FM-1_015), stock notes sound again",
       "notes": "MIDI port 'X0X FM-1', USB audio 'Line (Felucca)'. Screen, knobs and keys not checked.",
-      "supersededBy": "v1.3.1"
+      "supersededBy": "v1.4"
     },
     {
       "id": "x0x",
@@ -1075,7 +1075,7 @@
       "notes": "Works.  But a very confusing interface, complicated to select which voice to play.",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v1.3.1"
+      "supersededBy": "v1.4"
     },
     {
       "id": "x0x",
@@ -1093,7 +1093,7 @@
       "notes": "",
       "method": "manual",
       "stock": "V16",
-      "supersededBy": "v1.3.1"
+      "supersededBy": "v1.4"
     },
     {
       "id": "x0x",
@@ -1110,7 +1110,8 @@
       "checks": "tools/fm1_autotest.py: installed over stock V16 (FM-1 reports FM-1_901; the package header says FM-1_9010301); notes on ch 2, 3, 10 sounded on the FM-1's USB audio, ch 2, 3 at the right pitch; ch 1 silent; reverted to stock V16 (FM-1_016), stock notes sound again. By hand on the device: menus, knobs, play/stop 909 beats",
       "notes": "",
       "method": "manual",
-      "stock": "V16"
+      "stock": "V16",
+      "supersededBy": "v1.4"
     }
   ]
 }
